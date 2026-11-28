@@ -9,6 +9,10 @@
   - `functions/api.func/`: 모든 `/api/*` 요청을 처리하는 Node.js 24 함수 하나. `server/vercel-entry.ts`를 esbuild로 한 파일(`index.mjs`)에 묶는다. 최대 실행 시간 150초.
   - `config.json`: `/api/*` → 함수, 정적 파일, 그 밖의 경로(`/auth/callback` 포함) → `index.html`.
 - 함수와 Vite 개발 서버는 같은 미들웨어(`createQuizMiddleware`, `createYakbangMiddleware`)를 쓴다. 공용 진입점은 `server/api-handler.ts`다. 요청 본문 크기 제한을 그대로 지키도록 Vercel 본문 자동 파싱(`shouldAddHelpers`)은 껐다.
+- 함수는 서울(`icn1`)에서 실행한다. 사용자와 식약처 API(apis.data.go.kr)가 한국에 있기 때문이다. 대만에서 `/api/config` 응답이 미국 동부일 때 0.4~0.9초, 서울로 옮긴 뒤 약 0.2초였다.
+- 모든 응답에 보안 헤더를 붙인다: `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`. 전체 CSP(스크립트·연결 출처 제한)는 아직 넣지 않았다.
+- `/assets/*`는 파일명에 해시가 있으므로 1년 `immutable` 캐시. 없는 파일(재배포 후 예전 asset, `favicon.ico` 등)은 앱 화면 대신 404를 돌려준다.
+- 로그인 없이 쓰는 예시 문제 API(`/api/quiz`)는 접속 주소(IP)당 1분 12회로 제한한다. 제한값은 함수 인스턴스 메모리에 있어 인스턴스마다 따로 센다.
 - `vercel.json`은 프레임워크 자동 감지를 끄고 `npm ci` → `npm run build:vercel`을 실행하게 한다.
 
 ## Vercel 프로젝트 설정
@@ -22,7 +26,7 @@
 
 ## 서버리스에서 달라지는 점
 
-- AI 문제 캐시와 분당 요청 제한은 함수 인스턴스 메모리에 있다. 콜드 스타트마다 초기화되고 인스턴스끼리 공유하지 않는다. 그래서 첫 문제 준비(생성+검수)가 로컬보다 자주 다시 일어날 수 있고, 요청 제한도 인스턴스별로 적용된다.
+- AI 문제 캐시와 분당 요청 제한(로그인 API·예시 문제 API 모두)은 함수 인스턴스 메모리에 있다. 콜드 스타트마다 초기화되고 인스턴스끼리 공유하지 않는다. 그래서 첫 문제 준비(생성+검수)가 로컬보다 자주 다시 일어날 수 있고, 요청 제한도 인스턴스별로 적용된다.
 - 사진 요청은 최대 약 4.1MB다. Vercel 요청 본문 한도(4.5MB) 안이다.
 - 공개 주소에서는 Google 로그인한 누구나 Gemini·Vision 호출을 일으킬 수 있다. 각 API 콘솔의 사용량·요금 한도를 확인한다.
 
