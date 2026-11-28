@@ -30,7 +30,23 @@ async function parseBody(request: IncomingMessage): Promise<string> {
   return body.lessonId;
 }
 
-export function createQuizMiddleware(service: QuizService) {
+/** Client address for rate limiting. On Vercel the edge sets x-real-ip; locally it is the socket address. */
+export function clientAddress(request: IncomingMessage): string {
+  const real = request.headers['x-real-ip'];
+  if (typeof real === 'string' && real) return real;
+  const forwarded = request.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim();
+  return request.socket.remoteAddress ?? 'unknown';
+}
+
+export type QuizRateLimit = { limit: number; windowMs: number };
+
+/**
+ * The public sample quiz needs no login, so it is limited per client address.
+ * The counter lives in memory: on serverless hosting it is per function instance, not global.
+ */
+export function createQuizMiddleware(service: QuizService, rateLimit: QuizRateLimit = { limit: 12, windowMs: 60_000 }) {
+  const budgets = new Map<string, { start: number; count: number }>();
   return async (request: IncomingMessage, response: ServerResponse, next: () => void): Promise<void> => {
     if (request.url?.split('?')[0] !== '/api/quiz') { next(); return; }
     if (request.method !== 'POST') {
@@ -47,6 +63,15 @@ export function createQuizMiddleware(service: QuizService) {
       }
       if (request.headers['sec-fetch-site'] === 'cross-site') throw new QuizServiceError('INVALID_ORIGIN', '앱 화면에서 다시 시도해 주세요.', 403, false);
       const lessonId = await parseBody(request);
+      const now = Date.now();
+      for (const [key, value] of budgets) if (now - value.start > rateLimit.windowMs) budgets.delete(key);
+      const address = clientAddress(request);
+      const budget = budgets.get(address) ?? { start: now, count: 0 };
+      budget.count++; budgets.set(address, budget);
+      if (budget.count > rateLimit.limit) {
+        response.setHeader('Retry-After', String(Math.ceil((budget.start + rateLimit.windowMs - now) / 1000)));
+        throw new QuizServiceError('RATE_LIMIT', '문제를 너무 자주 요청했어요. 1분 뒤 다시 시도해 주세요.', 429, true);
+      }
       const quiz = await service.getQuiz(lessonId);
       reply(response, 200, quiz);
     } catch (error) {

@@ -35,13 +35,31 @@ await writeFile(`${fn}/.vc-config.json`, JSON.stringify({
   shouldAddHelpers: false,
   // Quiz generation + separate verification may take several 30-second AI calls.
   maxDuration: 150,
+  // Users are in Korea and the MFDS API (apis.data.go.kr) is in Korea: run in Seoul.
+  regions: ['icn1'],
 }, null, 2));
+
+const securityHeaders = {
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  // Photos use a file input, not getUserMedia; nothing here needs these device APIs.
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+};
 
 await writeFile(`${output}/config.json`, JSON.stringify({
   version: 3,
   routes: [
+    // Every response, including API and fallbacks, gets the security headers.
+    { src: '^/(.*)$', headers: securityHeaders, continue: true },
+    // Vite fingerprints everything in /assets, so it can be cached for a year.
+    { src: '^/assets/(.*)$', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' }, continue: true },
     { src: '^/api/(.*)$', dest: `/api?__yakbang_path=$1`, check: false },
     { handle: 'filesystem' },
+    // A missing file (old asset after a redeploy, favicon.ico, ...) is a real 404, not the app shell.
+    { src: '^/assets/.*$', status: 404, headers: { 'Cache-Control': 'no-store' } },
+    { src: '^/.*\\.[A-Za-z0-9]+$', status: 404 },
     // Single-page app: /auth/callback and any other client path serve index.html.
     { src: '^/(.*)$', dest: '/index.html' },
   ],

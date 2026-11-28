@@ -46,3 +46,23 @@ test('reports missing configuration instead of exposing anything', async () => {
     assert.equal((await response.json()).code, 'NOT_CONFIGURED');
   } finally { server.close(); }
 });
+
+test('public sample quiz is rate limited per client address', async () => {
+  const { createQuizMiddleware } = await import('../server/quiz-api');
+  let calls = 0;
+  const middleware = createQuizMiddleware({ getQuiz: async () => { calls++; return { ok: true } as never; } }, { limit: 2, windowMs: 60_000 });
+  const server = createServer((req, res) => { void middleware(req, res, () => { res.writeHead(404); res.end(); }); });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const post = (ip: string) => fetch(`${base}/api/quiz`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Real-IP': ip }, body: JSON.stringify({ lessonId: 'grapefruit' }) });
+  try {
+    assert.equal((await post('1.1.1.1')).status, 200);
+    assert.equal((await post('1.1.1.1')).status, 200);
+    const limited = await post('1.1.1.1');
+    assert.equal(limited.status, 429);
+    assert.equal((await limited.json()).code, 'RATE_LIMIT');
+    assert.ok(Number(limited.headers.get('retry-after')) > 0);
+    assert.equal((await post('2.2.2.2')).status, 200);
+    assert.equal(calls, 3);
+  } finally { server.close(); }
+});

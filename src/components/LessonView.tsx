@@ -174,11 +174,12 @@ export function LessonView({ lesson, progress, onProgress, loadQuiz = requestQui
         {checked && <div className={`answer-feedback ${correct ? 'correct' : 'incorrect'}`} ref={feedbackRef} tabIndex={-1} role="status">
           <div className="feedback-heading">{correct ? <CheckCheck size={24} /> : <Lightbulb size={24} />}<h2>{correct ? '설명을 잘 확인했어요' : '이 부분을 다시 살펴볼까요?'}</h2></div>
           {correct ? <p>{question.explanation}</p> : <>
-            <p className="correct-answer"><strong>맞는 답</strong> {correctAnswer}</p>
-            {correction && <p>{correction}</p>}
+            {/* Do not print the right option here: the learner re-reads the evidence and answers again. */}
+            <p>{correction || '설명을 다시 읽고 한 번 더 골라 보세요.'}</p>
+            {sourceCard && <button className="button secondary wide source-help" onClick={() => setShowSource(true)}><BookOpen size={20} aria-hidden="true" />설명 다시 보기</button>}
           </>}
         </div>}
-        {checked && <ReadAloud label="해설 듣기" text={correct ? question.explanation : `맞는 답. ${correctAnswer}. ${correction}`} />}
+        {checked && <ReadAloud label="해설 듣기" text={correct ? question.explanation : correction || '설명을 다시 읽고 한 번 더 골라 보세요.'} />}
         <div className="lesson-actions">{!checked ? <button className="button primary wide" disabled={selection === null} onClick={submit}>답 확인하기<Check size={20} /></button> : correct ? <button className="button primary wide" onClick={nextQuestion}>{cardIndex + 1 < lesson.cards.length ? '다음 설명 읽기' : '학습 마치기'}<ArrowRight size={20} /></button> : <button className="button primary wide" onClick={retryQuestion}>다시 답해볼게요<RotateCcw size={20} /></button>}</div>
         <p className="ai-origin">자료 기반 AI 문제</p>
         <Sources sources={lesson.sources} />
