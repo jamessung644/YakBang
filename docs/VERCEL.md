@@ -1,6 +1,6 @@
 # Vercel 배포
 
-확인일: 2026-11-28. Vercel 프로젝트 `yakbang`에 프로덕션 배포했다: https://yakbang-hazel.vercel.app (`yakbang.vercel.app`은 다른 사용자의 주소다). 홈·`/auth/callback`·`/api/config`·로그인 필요 응답(401)·없는 API(404)·공통 AI 문제 생성을 배포 주소에서 확인했다. Google 로그인 후 기능은 배포 주소에서 확인하지 않았다. GitHub `main` 푸시는 Vercel Git 연동으로 자동 배포된다. Vercel은 Node.js 22 함수 런타임을 거부하므로 24를 쓴다.
+확인일: 2026-11-28. Vercel 프로젝트 `yakbang`에 프로덕션 배포했다: https://yakbang-hazel.vercel.app (`yakbang.vercel.app`은 다른 사용자의 주소다). 홈·`/auth/callback`·`/api/config`·로그인 필요 응답(401)·없는 API(404)·공통 AI 문제 생성을 배포 주소에서 확인했다. Supabase Redirect URLs에 `https://yakbang-hazel.vercel.app/auth/callback`을 추가했고, 사용자가 배포 주소에서 Google 로그인 후 약방으로 돌아오는 것을 확인했다. 로그인 후 기능(내 약·검색·사진·개인 학습)은 배포 주소에서 따로 확인하지 않았다. GitHub `main` 푸시는 Vercel Git 연동으로 자동 배포된다. Vercel은 Node.js 22 함수 런타임을 거부하므로 24를 쓴다.
 
 ## 구조
 
