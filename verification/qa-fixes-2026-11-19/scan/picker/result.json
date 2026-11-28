@@ -1,0 +1,448 @@
+{
+  "checkedAt": "2026-11-19T00:49:57.212Z",
+  "scope": "UI fixture only: synthetic session, intercepted APIs, no real writes or medical advice.",
+  "scenarios": [
+    {
+      "width": 320,
+      "textSize": "normal",
+      "measurements": [
+        {
+          "name": "타이레놀정",
+          "strength": "500mg",
+          "nameFont": 20,
+          "nameLineHeight": 29,
+          "nameHeight": 29,
+          "nameWidth": 83.9375,
+          "available": 117,
+          "lineTop": 156.640625,
+          "strengthTop": 188.640625,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 145.6875
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 145.6875
+            }
+          ]
+        },
+        {
+          "name": "가나다라마바사아정",
+          "strength": "500mg",
+          "nameFont": 16,
+          "nameLineHeight": 23.2,
+          "nameHeight": 23.1875,
+          "nameWidth": 120.859375,
+          "available": 117,
+          "lineTop": 160.09375,
+          "strengthTop": 187.1875,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 145.6875
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 145.6875
+            }
+          ]
+        },
+        {
+          "name": "매우긴제품명의잘림여부를검증하는가상의서방정",
+          "strength": "500mg",
+          "nameFont": 16,
+          "nameLineHeight": 23.2,
+          "nameHeight": 23.1875,
+          "nameWidth": 295.421875,
+          "available": 117,
+          "lineTop": 160.09375,
+          "strengthTop": 187.1875,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 145.6875
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 145.6875
+            }
+          ]
+        }
+      ],
+      "selectedIds": [
+        "900000099",
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000099"
+      ],
+      "savedScroll": {
+        "height": 326,
+        "scrollHeight": 1379,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1053,
+        "bottomSelected": true
+      },
+      "searchScroll": {
+        "height": 326,
+        "scrollHeight": 1379,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1053,
+        "bottomSelected": true
+      }
+    },
+    {
+      "width": 320,
+      "textSize": "large",
+      "measurements": [
+        {
+          "name": "타이레놀정",
+          "strength": "500mg",
+          "nameFont": 22,
+          "nameLineHeight": 31.9,
+          "nameHeight": 31.890625,
+          "nameWidth": 92.328125,
+          "available": 117,
+          "lineTop": 157.046875,
+          "strengthTop": 191.9375,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 149
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 149
+            }
+          ]
+        },
+        {
+          "name": "가나다라마바사아정",
+          "strength": "500mg",
+          "nameFont": 18,
+          "nameLineHeight": 26.1,
+          "nameHeight": 26.09375,
+          "nameWidth": 135.96875,
+          "available": 117,
+          "lineTop": 160.5,
+          "strengthTop": 190.5,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 149
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 149
+            }
+          ]
+        },
+        {
+          "name": "매우긴제품명의잘림여부를검증하는가상의서방정",
+          "strength": "500mg",
+          "nameFont": 18,
+          "nameLineHeight": 26.1,
+          "nameHeight": 26.09375,
+          "nameWidth": 332.359375,
+          "available": 117,
+          "lineTop": 160.5,
+          "strengthTop": 190.5,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 14,
+              "y": 92,
+              "height": 149
+            },
+            {
+              "x": 165,
+              "y": 92,
+              "height": 149
+            }
+          ]
+        }
+      ],
+      "selectedIds": [
+        "900000099",
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000099"
+      ],
+      "savedScroll": {
+        "height": 326,
+        "scrollHeight": 1476,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1150,
+        "bottomSelected": true
+      },
+      "searchScroll": {
+        "height": 326,
+        "scrollHeight": 1476,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1150,
+        "bottomSelected": true
+      }
+    },
+    {
+      "width": 390,
+      "textSize": "normal",
+      "measurements": [
+        {
+          "name": "타이레놀정",
+          "strength": "500mg",
+          "nameFont": 20,
+          "nameLineHeight": 29,
+          "nameHeight": 29,
+          "nameWidth": 83.9375,
+          "available": 137,
+          "lineTop": 158.640625,
+          "strengthTop": 190.640625,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 149.6875
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 149.6875
+            }
+          ]
+        },
+        {
+          "name": "가나다라마바사아정",
+          "strength": "500mg",
+          "nameFont": 18.1,
+          "nameLineHeight": 26.245,
+          "nameHeight": 26.234375,
+          "nameWidth": 136.71875,
+          "available": 137,
+          "lineTop": 160.015625,
+          "strengthTop": 189.25,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 149.6875
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 149.6875
+            }
+          ]
+        },
+        {
+          "name": "매우긴제품명의잘림여부를검증하는가상의서방정",
+          "strength": "500mg",
+          "nameFont": 16,
+          "nameLineHeight": 23.2,
+          "nameHeight": 23.1875,
+          "nameWidth": 295.421875,
+          "available": 137,
+          "lineTop": 162.09375,
+          "strengthTop": 189.1875,
+          "strengthFont": 18,
+          "headerFont": "22px",
+          "foodFont": "18px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 149.6875
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 149.6875
+            }
+          ]
+        }
+      ],
+      "selectedIds": [
+        "900000099",
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000099"
+      ],
+      "savedScroll": {
+        "height": 360,
+        "scrollHeight": 1379,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1019,
+        "bottomSelected": true
+      },
+      "searchScroll": {
+        "height": 360,
+        "scrollHeight": 1379,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1018,
+        "bottomSelected": true
+      }
+    },
+    {
+      "width": 390,
+      "textSize": "large",
+      "measurements": [
+        {
+          "name": "타이레놀정",
+          "strength": "500mg",
+          "nameFont": 22,
+          "nameLineHeight": 31.9,
+          "nameHeight": 31.890625,
+          "nameWidth": 92.328125,
+          "available": 137,
+          "lineTop": 159.046875,
+          "strengthTop": 193.9375,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 153
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 153
+            }
+          ]
+        },
+        {
+          "name": "가나다라마바사아정",
+          "strength": "500mg",
+          "nameFont": 18.1,
+          "nameLineHeight": 26.245,
+          "nameHeight": 26.234375,
+          "nameWidth": 136.71875,
+          "available": 137,
+          "lineTop": 162.5,
+          "strengthTop": 192.5,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "false",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 153
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 153
+            }
+          ]
+        },
+        {
+          "name": "매우긴제품명의잘림여부를검증하는가상의서방정",
+          "strength": "500mg",
+          "nameFont": 18,
+          "nameLineHeight": 26.1,
+          "nameHeight": 26.09375,
+          "nameWidth": 332.359375,
+          "available": 137,
+          "lineTop": 162.5,
+          "strengthTop": 192.5,
+          "strengthFont": 20,
+          "headerFont": "24px",
+          "foodFont": "20px",
+          "overflow": "true",
+          "fields": [
+            {
+              "x": 20,
+              "y": 92,
+              "height": 153
+            },
+            {
+              "x": 201,
+              "y": 92,
+              "height": 153
+            }
+          ]
+        }
+      ],
+      "selectedIds": [
+        "900000099",
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000099"
+      ],
+      "savedScroll": {
+        "height": 360,
+        "scrollHeight": 1476,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1116,
+        "bottomSelected": true
+      },
+      "searchScroll": {
+        "height": 360,
+        "scrollHeight": 1476,
+        "top": 0,
+        "overflow": "auto",
+        "after": 1115,
+        "bottomSelected": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

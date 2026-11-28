@@ -1,0 +1,48 @@
+{
+  "verifiedOn": "2026-11-07",
+  "migration": "20261107032256_add_yakbang_medication_plan.sql",
+  "remoteMigrationVersion": "20261107032256",
+  "scope": "Existing project, public.yakbang_user_medicines optional medication_plan JSONB only; no legacy catalog changes.",
+  "schema": {
+    "rlsEnabled": true,
+    "planUpdateAuthenticated": true,
+    "productMetadataUpdateAuthenticated": false,
+    "anonymousSelect": false,
+    "validatorSecurityDefiner": false,
+    "validatorSearchPath": "pg_catalog"
+  },
+  "rollbackTest": {
+    "script": "tests/medication-plan-rls.sql",
+    "passed": true,
+    "checks": [
+      "Own plan read and update for two synthetic accounts",
+      "Other-owner read and update blocked",
+      "Forged owner insert and owner reassignment blocked",
+      "Product name update and ungranted plan insert column blocked",
+      "19 malformed plan variants rejected by database constraints",
+      "Days-only plan and NULL removal accepted",
+      "Existing learned_at update still works",
+      "Anonymous select, update and validator execution blocked"
+    ],
+    "remainingFixtureUsersAfterRollback": 0,
+    "remainingFixtureMedicinesAfterRollback": 0,
+    "realPatientRowsWritten": 0
+  },
+  "advisors": {
+    "newYakbangFindings": 0,
+    "healthFindings": 0,
+    "existingSecurityWarning": "Leaked Password Protection Disabled",
+    "existingSecurityRemediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+    "legacyRlsPerformanceWarnings": 7,
+    "legacyRlsPerformanceRemediation": "https://supabase.com/docs/guides/database/database-linter?lint=0003_auth_rls_initplan",
+    "unusedLegacyIndexInfo": 7,
+    "unusedIndexRemediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+  },
+  "counterAndServiceTests": {
+    "command": "npx tsx --test tests/medication-plan.test.ts tests/my-medicines.test.ts",
+    "passed": 14,
+    "failed": 0,
+    "coverage": "Days-only null quantities; 0.5 increments; future/start/exhaustion; Seoul midnight; New York DST transitions; leap day; repeat-open stability; strict API/DB plan fields; owner and item filters; preservation of existing medicine operations."
+  },
+  "limitation": "Remaining quantity is a calendar-day estimate from the user's entered schedule, not a measured dose count or evidence of adherence."
+}

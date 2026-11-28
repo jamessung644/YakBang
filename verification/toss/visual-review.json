@@ -1,0 +1,1599 @@
+{
+  "scope": "Fake session and intercepted API replay. Public medicine name is a layout fixture, not a real patient record. No real account/database mutation.",
+  "errors": [],
+  "states": [
+    {
+      "name": "review-home-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".home-action",
+          "text": "약 스캔",
+          "x": 18,
+          "y": 102,
+          "width": 94.65625,
+          "height": 134,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "문제 풀기",
+          "x": 112.65625,
+          "y": 102,
+          "width": 94.671875,
+          "height": 134,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "약·음식",
+          "x": 207.328125,
+          "y": 102,
+          "width": 94.65625,
+          "height": 134,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분",
+          "x": 34,
+          "y": 350,
+          "width": 175.75,
+          "height": 100,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "검증용 가상약 B예상 7일분",
+          "x": 34,
+          "y": 502.5,
+          "width": 175.75,
+          "height": 67,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)",
+          "x": 34,
+          "y": 350,
+          "width": 175.75,
+          "height": 66,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "검증용 가상약 B",
+          "x": 34,
+          "y": 502.5,
+          "width": 175.75,
+          "height": 33,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 221.75,
+          "y": 362.359375,
+          "width": 64.25,
+          "height": 75.28125,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 221.75,
+          "y": 498.359375,
+          "width": 64.25,
+          "height": 75.28125,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분21정예상 잔량",
+          "x": 34,
+          "y": 328,
+          "width": 252,
+          "height": 145,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "검증용 가상약 B예상 7일분21정예상 잔량",
+          "x": 34,
+          "y": 473,
+          "width": 252,
+          "height": 108,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-home-large-390",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".home-action",
+          "text": "약 스캔",
+          "x": 28,
+          "y": 102,
+          "width": 108.65625,
+          "height": 142,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "문제 풀기",
+          "x": 140.65625,
+          "y": 102,
+          "width": 108.671875,
+          "height": 142,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "약·음식",
+          "x": 253.328125,
+          "y": 102,
+          "width": 108.65625,
+          "height": 142,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분",
+          "x": 44,
+          "y": 360,
+          "width": 225.75,
+          "height": 100,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "검증용 가상약 B예상 7일분",
+          "x": 44,
+          "y": 512.5,
+          "width": 225.75,
+          "height": 67,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)",
+          "x": 44,
+          "y": 360,
+          "width": 225.75,
+          "height": 66,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "검증용 가상약 B",
+          "x": 44,
+          "y": 512.5,
+          "width": 225.75,
+          "height": 33,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 281.75,
+          "y": 372.359375,
+          "width": 64.25,
+          "height": 75.28125,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 281.75,
+          "y": 508.359375,
+          "width": 64.25,
+          "height": 75.28125,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분21정예상 잔량",
+          "x": 44,
+          "y": 338,
+          "width": 302,
+          "height": 145,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "검증용 가상약 B예상 7일분21정예상 잔량",
+          "x": 44,
+          "y": 483,
+          "width": 302,
+          "height": 108,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-home-normal-390",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "largeText": "normal",
+      "elements": [
+        {
+          "selector": ".home-action",
+          "text": "약 스캔",
+          "x": 28,
+          "y": 102,
+          "width": 108.65625,
+          "height": 142,
+          "fontSize": "18px",
+          "lineHeight": "27px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "문제 풀기",
+          "x": 140.65625,
+          "y": 102,
+          "width": 108.671875,
+          "height": 142,
+          "fontSize": "18px",
+          "lineHeight": "27px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".home-action",
+          "text": "약·음식",
+          "x": 253.328125,
+          "y": 102,
+          "width": 108.65625,
+          "height": 142,
+          "fontSize": "18px",
+          "lineHeight": "27px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분",
+          "x": 98,
+          "y": 357,
+          "width": 149.171875,
+          "height": 90.375,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name",
+          "text": "검증용 가상약 B예상 7일분",
+          "x": 98,
+          "y": 503.03125,
+          "width": 149.171875,
+          "height": 60.6875,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)",
+          "x": 98,
+          "y": 357,
+          "width": 149.171875,
+          "height": 59.375,
+          "fontSize": "18px",
+          "lineHeight": "29.7px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-name strong",
+          "text": "검증용 가상약 B",
+          "x": 98,
+          "y": 503.03125,
+          "width": 149.171875,
+          "height": 29.6875,
+          "fontSize": "18px",
+          "lineHeight": "29.7px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 259.171875,
+          "y": 366.1875,
+          "width": 56.828125,
+          "height": 71.984375,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-balance",
+          "text": "21정예상 잔량",
+          "x": 259.171875,
+          "y": 497.375,
+          "width": 56.828125,
+          "height": 71.984375,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "타이레놀정500밀리그람(아세트아미노펜)예상 7일분21정예상 잔량",
+          "x": 44,
+          "y": 335,
+          "width": 302,
+          "height": 135.375,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".wallet-medicine",
+          "text": "검증용 가상약 B예상 7일분21정예상 잔량",
+          "x": 44,
+          "y": 470.375,
+          "width": 302,
+          "height": 108,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-scan-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".scan-kind button",
+          "text": "약봉투",
+          "x": 14,
+          "y": 215.75,
+          "width": 92.65625,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-kind button",
+          "text": "약 상자",
+          "x": 113.65625,
+          "y": 215.75,
+          "width": 92.671875,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(78, 89, 104)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-kind button",
+          "text": "알약",
+          "x": 213.328125,
+          "y": 215.75,
+          "width": 92.65625,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(78, 89, 104)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-button",
+          "text": "촬영",
+          "x": 14,
+          "y": 659.75,
+          "width": 140,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-button",
+          "text": "앨범",
+          "x": 166,
+          "y": 659.75,
+          "width": 140,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-photo-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".scan-kind button",
+          "text": "약봉투",
+          "x": 14,
+          "y": 215.75,
+          "width": 92.65625,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-kind button",
+          "text": "약 상자",
+          "x": 113.65625,
+          "y": 215.75,
+          "width": 92.671875,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(78, 89, 104)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-kind button",
+          "text": "알약",
+          "x": 213.328125,
+          "y": 215.75,
+          "width": 92.65625,
+          "height": 110,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(78, 89, 104)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-button",
+          "text": "촬영",
+          "x": 14,
+          "y": 691.75,
+          "width": 140,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(202, 222, 250)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-button",
+          "text": "앨범",
+          "x": 166,
+          "y": 691.75,
+          "width": 140,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".scan-button",
+          "text": "사진 읽기",
+          "x": 14,
+          "y": 913.53125,
+          "width": 292,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-reminders-on-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".reminder-toggle",
+          "text": "알람",
+          "x": 34,
+          "y": 375,
+          "width": 252,
+          "height": 56,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle",
+          "text": "알람",
+          "x": 34,
+          "y": 916,
+          "width": 252,
+          "height": 56,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle input",
+          "text": "",
+          "x": 236,
+          "y": 388,
+          "width": 50,
+          "height": 30,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(27, 100, 218)",
+          "checked": true,
+          "pseudo": {
+            "width": "24px",
+            "height": "24px",
+            "transform": "matrix(1, 0, 0, 1, 20, 0)",
+            "background": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle input",
+          "text": "",
+          "x": 236,
+          "y": 929,
+          "width": 50,
+          "height": 30,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(139, 149, 161)",
+          "checked": false,
+          "pseudo": {
+            "width": "24px",
+            "height": "24px",
+            "transform": "none",
+            "background": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 492,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 613,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 1033,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 1154,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "시간 추가",
+          "x": 34,
+          "y": 697,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "저장",
+          "x": 166,
+          "y": 697,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "시간 추가",
+          "x": 34,
+          "y": 1238,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "저장",
+          "x": 166,
+          "y": 1238,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "일정 파일 저장",
+          "x": 34,
+          "y": 1664,
+          "width": 252,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-reminders-off-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".reminder-toggle",
+          "text": "알람",
+          "x": 34,
+          "y": 375,
+          "width": 252,
+          "height": 56,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle",
+          "text": "알람",
+          "x": 34,
+          "y": 916,
+          "width": 252,
+          "height": 56,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgba(0, 0, 0, 0)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle input",
+          "text": "",
+          "x": 236,
+          "y": 388,
+          "width": 50,
+          "height": 30,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(139, 149, 161)",
+          "checked": false,
+          "pseudo": {
+            "width": "24px",
+            "height": "24px",
+            "transform": "matrix(1, 0, 0, 1, 2.94815, 0)",
+            "background": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".reminder-toggle input",
+          "text": "",
+          "x": 236,
+          "y": 929,
+          "width": 50,
+          "height": 30,
+          "fontSize": "20px",
+          "lineHeight": "33px",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(139, 149, 161)",
+          "checked": false,
+          "pseudo": {
+            "width": "24px",
+            "height": "24px",
+            "transform": "none",
+            "background": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 492,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 613,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 1033,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".reminder-times input",
+          "text": "",
+          "x": 34,
+          "y": 1154,
+          "width": 180,
+          "height": 64,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(249, 250, 251)",
+          "checked": false,
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "시간 추가",
+          "x": 34,
+          "y": 697,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "저장",
+          "x": 166,
+          "y": 697,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "시간 추가",
+          "x": 34,
+          "y": 1238,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "저장",
+          "x": 166,
+          "y": 1238,
+          "width": 120,
+          "height": 92,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "일정 파일 저장",
+          "x": 34,
+          "y": 1664,
+          "width": 252,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-questions-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": []
+    },
+    {
+      "name": "review-lesson-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".button",
+          "text": "설명 소리로 듣기",
+          "x": 36,
+          "y": 413.796875,
+          "width": 248,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(27, 100, 218)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".button",
+          "text": "다음 설명 읽기",
+          "x": 36,
+          "y": 860.453125,
+          "width": 248,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-quiz-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".button",
+          "text": "답 확인하기",
+          "x": 36,
+          "y": 757.578125,
+          "width": 248,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".quiz-option",
+          "text": "1맞아요",
+          "x": 36,
+          "y": 543.390625,
+          "width": 248,
+          "height": 86.09375,
+          "fontSize": "26px",
+          "lineHeight": "48.1px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".quiz-option",
+          "text": "2아니에요",
+          "x": 36,
+          "y": 643.484375,
+          "width": 248,
+          "height": 86.09375,
+          "fontSize": "26px",
+          "lineHeight": "48.1px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-quiz-selected-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".button",
+          "text": "답 확인하기",
+          "x": 36,
+          "y": 757.578125,
+          "width": 248,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".quiz-option",
+          "text": "1맞아요",
+          "x": 36,
+          "y": 543.390625,
+          "width": 248,
+          "height": 86.09375,
+          "fontSize": "26px",
+          "lineHeight": "48.1px",
+          "color": "rgb(25, 31, 40)",
+          "background": "rgb(255, 255, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "selector": ".quiz-option",
+          "text": "2아니에요",
+          "x": 36,
+          "y": 643.484375,
+          "width": 248,
+          "height": 86.09375,
+          "fontSize": "26px",
+          "lineHeight": "48.1px",
+          "color": "rgb(25, 74, 166)",
+          "background": "rgb(232, 243, 255)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "review-feedback-large-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "largeText": "large",
+      "elements": [
+        {
+          "selector": ".button",
+          "text": "다시 답해볼게요",
+          "x": 36,
+          "y": 1212.859375,
+          "width": 248,
+          "height": 62,
+          "fontSize": "20px",
+          "lineHeight": "30px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(27, 100, 218)",
+          "pseudo": {
+            "width": "auto",
+            "height": "auto",
+            "transform": "none",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ]
+    }
+  ],
+  "requests": [
+    "GET /api/config",
+    "GET /api/my-medicines",
+    "GET /api/my-learning",
+    "POST /api/my-learning/quiz"
+  ],
+  "passed": true,
+  "contrast": [
+    {
+      "element": "primary button",
+      "foreground": "#ffffff",
+      "background": "#1b64da",
+      "ratio": 5.41
+    },
+    {
+      "element": "secondary button",
+      "foreground": "#1b64da",
+      "background": "#e8f3ff",
+      "ratio": 4.82
+    },
+    {
+      "element": "body",
+      "foreground": "#191f28",
+      "background": "#ffffff",
+      "ratio": 16.56
+    },
+    {
+      "element": "supporting text",
+      "foreground": "#4e5968",
+      "background": "#ffffff",
+      "ratio": 7.11
+    },
+    {
+      "element": "scan link",
+      "foreground": "#1b64da",
+      "background": "#f2f4f6",
+      "ratio": 4.91
+    },
+    {
+      "element": "selected answer",
+      "foreground": "#194aa6",
+      "background": "#e8f3ff",
+      "ratio": 7.27
+    },
+    {
+      "element": "switch off knob",
+      "foreground": "#ffffff",
+      "background": "#8b95a1",
+      "ratio": 3.04
+    }
+  ],
+  "visualReview": {
+    "observedAt": "2026-11-07T08:51:30.575Z",
+    "result": "No material visual issue found in final screenshots.",
+    "fixed": [
+      "Large text 390px name column now 226px and complete public example name fits two lines.",
+      "320px large text home alarm phrase stays on one line.",
+      "Large text labels now render at 20px, avoiding the previous duplicate root scaling."
+    ],
+    "limitations": [
+      "Mock authenticated API responses only; this review does not verify real login, identification or OS notification delivery.",
+      "Long medicine names are allowed to wrap; no truncation or horizontal overflow observed."
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-06T07:33:03.384Z",
+  "query": "리피토정10mg",
+  "purpose": "Prescription product exact-ID official permit detail fallback",
+  "candidates": [
+    {
+      "itemSeq": "200410090",
+      "itemName": "리피토정10밀리그램(아토르바스타틴칼슘삼수화물)"
+    }
+  ],
+  "detail": {
+    "itemSeq": "200410090",
+    "itemName": "리피토정10밀리그램(아토르바스타틴칼슘삼수화물)",
+    "ingredientEng": [
+      "atorvastatin"
+    ],
+    "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410090",
+    "detailStatus": "available",
+    "sectionLengths": {
+      "efficacy": 1220,
+      "usage": 985,
+      "warnings": 0,
+      "precautions": 20290,
+      "interactions": 0,
+      "sideEffects": 0,
+      "storage": 10
+    },
+    "hasUnparsedMarkup": false
+  },
+  "status": "passed"
+}

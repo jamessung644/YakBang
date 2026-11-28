@@ -1,0 +1,1538 @@
+{
+  "scope": "Computed accessibility checks. Guest screens use real app config. Signed-in screens, speech availability and personal APIs use isolated fixtures; no real account/database writes.",
+  "screens": [
+    {
+      "label": "home 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "home 768 normal",
+      "width": 768,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "home 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "home 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "home 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "home 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "search 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": []
+    },
+    {
+      "label": "search 768 normal",
+      "width": 768,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 6.146446949175284,
+      "nav": [],
+      "reading": []
+    },
+    {
+      "label": "search 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 6.340813030476018,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "search 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 6.340813030476018,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "search 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 6.340813030476018,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "search 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 6.340813030476018,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "library 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "library 768 normal",
+      "width": 768,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "library 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "library 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "library 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "library 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "progress 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "progress 768 normal",
+      "width": 768,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "progress 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "progress 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "progress 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "progress 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 768 normal",
+      "width": 768,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "lesson/grapefruit 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "registered home 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": []
+    },
+    {
+      "label": "registered home 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "registered home 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "registered home 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "medicine management 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "other medicines expanded 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "drug detail 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        },
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "drug detail 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        },
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "drug detail 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        },
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "drug detail 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        },
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "photo 390 normal",
+      "width": 390,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        },
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "photo 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        },
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "photo 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": [
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        },
+        {
+          "font": 26,
+          "lineHeight": 48.1
+        }
+      ]
+    },
+    {
+      "label": "photo 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 4.92209990500225,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": [
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        },
+        {
+          "font": 44,
+          "lineHeight": 81.4
+        }
+      ]
+    },
+    {
+      "label": "personal reading 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "reading voice controls 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "paused voice controls 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 5.789252563394124,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": [
+        {
+          "font": 22,
+          "lineHeight": 40.7
+        }
+      ]
+    },
+    {
+      "label": "quiz 1440 normal",
+      "width": 1440,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 4.615666711779963,
+      "nav": [],
+      "reading": []
+    },
+    {
+      "label": "quiz 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 6.0391390515915,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "quiz 320 large",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 21.2727,
+      "minContrast": 6.0391390515915,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "약 찾기",
+          "font": 21.2727,
+          "height": 78.25
+        },
+        {
+          "label": "배움 기록",
+          "font": 21.2727,
+          "height": 78.25
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "quiz 320 200%",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 36,
+      "minContrast": 6.0391390515915,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "약 찾기",
+          "font": 36,
+          "height": 174
+        },
+        {
+          "label": "배움 기록",
+          "font": 36,
+          "height": 174
+        }
+      ],
+      "reading": []
+    },
+    {
+      "label": "quiz feedback 320 normal",
+      "width": 320,
+      "overflow": 0,
+      "smallText": [],
+      "lowContrast": [],
+      "smallTargets": [],
+      "minFont": 18,
+      "minContrast": 6.0391390515915,
+      "nav": [
+        {
+          "label": "내 약",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "약 찾기",
+          "font": 18,
+          "height": 69
+        },
+        {
+          "label": "배움 기록",
+          "font": 18,
+          "height": 69
+        }
+      ],
+      "reading": []
+    }
+  ],
+  "keyboard": [
+    {
+      "tag": "BUTTON",
+      "text": "구글 계정으로 시작하기",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "기본 약 상식 보기",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "내 약",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "약 찾기",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "배움 기록",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "BODY",
+      "text": "본문으로 바로가기약방약을 이해하는 작은 습관내 약약 찾기배움 기록알아가는 만큼,나를 더 잘 돌볼 수",
+      "outline": "none",
+      "width": 3,
+      "visible": false
+    },
+    {
+      "tag": "A",
+      "text": "본문으로 바로가기",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "약방",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "가글씨 더 크게",
+      "outline": "solid",
+      "width": 3,
+      "visible": true
+    }
+  ],
+  "errors": [],
+  "radioKeyboard": true,
+  "failures": [],
+  "minimumTextContrast": 4.615666711779963,
+  "keyboardPassed": true,
+  "passed": true,
+  "checkedAt": "2026-11-06T08:13:40.781Z",
+  "visualFollowUp": {
+    "checkedAt": "2026-11-06T08:14:17.451Z",
+    "sidebarLabel": "내 약과 친해지기",
+    "screenshot": "verification/yakbang/elder-home-desktop.png",
+    "scope": "Desktop visual refresh only after the sidebar wording was shortened. No repeat of the full audit."
+  }
+}

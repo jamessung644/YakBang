@@ -1,0 +1,36 @@
+{
+  "examples": [
+    {
+      "run": 1,
+      "guestAlarm": {
+        "hash": "#account",
+        "text": "Google로 계속\n큰 글씨"
+      },
+      "before": "문제 2 / 2",
+      "gaugeBefore": "3",
+      "after": "설명 2 / 2",
+      "gaugeAfter": "1"
+    },
+    {
+      "run": 2,
+      "guestAlarm": {
+        "hash": "#account",
+        "text": "Google로 계속\n큰 글씨"
+      },
+      "before": "문제 2 / 2",
+      "gaugeBefore": "3",
+      "after": "설명 2 / 2",
+      "gaugeAfter": "1"
+    }
+  ],
+  "quiz": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "errors": []
+}

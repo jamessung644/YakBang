@@ -1,0 +1,40 @@
+{
+  "id": "medicine-202106092",
+  "status": 200,
+  "model": "gemini-3.8-flash",
+  "generatedAt": "2026-11-19T04:55:48.588Z",
+  "route": "public product snapshot, personal quiz service",
+  "cards": [
+    "이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다",
+    "실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오."
+  ],
+  "questions": [
+    {
+      "prompt": "약 설명서에 적힌 '동통'이라는 말은 무엇을 뜻할까요?",
+      "options": [
+        "통증",
+        "발열"
+      ],
+      "answerIndex": 0,
+      "explanation": "설명서에서 동통은 통증을 뜻하는 말로 쓰였습니다.",
+      "misconception": "동통은 발열이 아니라 통증을 뜻하는 말입니다.",
+      "evidenceCardIndex": 0,
+      "evidenceQuote": "이 약은 어떤 약일까요?\n이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-347b04e7-24fd-46da-bbc7-5fbaed8ed751-q1"
+    },
+    {
+      "prompt": "실온에 약을 둘 때 어린이가 있는 집에서 추가로 확인할 점은 무엇일까요?",
+      "options": [
+        "보관 장소의 온도",
+        "어린이 손이 닿는지"
+      ],
+      "answerIndex": 1,
+      "explanation": "이 약은 어린이의 손이 닿지 않는 곳에 보관해야 합니다.",
+      "misconception": "실온 보관과 함께 어린이의 손이 닿지 않는 곳인지 확인해야 합니다.",
+      "evidenceCardIndex": 1,
+      "evidenceQuote": "어디에 보관하면 될까요?\n실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오.\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-347b04e7-24fd-46da-bbc7-5fbaed8ed751-q2"
+    }
+  ],
+  "elapsedSeconds": 14.1
+}

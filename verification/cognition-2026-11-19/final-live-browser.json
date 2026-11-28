@@ -1,0 +1,15 @@
+{
+  "topic": "basics",
+  "headings": [
+    "상호작용은 효과가 달라지는 일이에요",
+    "제품 이름과 성분 이름을 구분해요"
+  ],
+  "quizId": "quiz-8bcec2ae-ed6c-47c6-8396-6cac4108c10f",
+  "model": "gemini-3.8-flash",
+  "prompts": [
+    "다른 약이나 음식과 함께 먹을 때 달라질 수 있는 것은 무엇일까요?",
+    "상표가 다른 두 약 상자를 보고 같은 성분이 들었는지 확인하려면 포장에서 무엇을 찾아봐야 할까요?"
+  ],
+  "result": "real public endpoint, source help, wrong answer and correction, correct answers, explicit finish at 390x844",
+  "errors": []
+}

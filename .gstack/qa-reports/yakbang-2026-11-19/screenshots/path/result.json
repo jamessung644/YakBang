@@ -1,0 +1,11 @@
+{
+  "scope": "Mock Google session and intercepted APIs using saved public MFDS learning material; no real account or clinical evaluation.",
+  "checks": [
+    "Reading starts at 0; next/back/re-read never duplicates progress; wrong answers add no progress; correct answers advance one step; completion appears only after explicit finish and records once",
+    "Source help is reachable without guessing, returns to the same question and selection, and never advances or completes either lesson",
+    "320px large text keeps 26px reading, no horizontal overflow; reduced-motion disables stone animation and gauge transition; 390px normal motion is present"
+  ],
+  "errors": [],
+  "learned": 1,
+  "passed": true
+}

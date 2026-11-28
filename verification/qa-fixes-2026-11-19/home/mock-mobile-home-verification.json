@@ -1,0 +1,44 @@
+{
+  "scope": "Mobile UI replay with fictional medicines and fake authentication; every API including config/auth is mocked; no real DB or account writes.",
+  "checks": [
+    "Home has exactly 3 primary actions; scan, medicine questions, and interaction routes render their own login gates",
+    "Days-only plan starts with 7 days, preserves null quantity fields, and reload causes no decrement or write",
+    "Confirmed 2 doses × 1.5 tablets × 7 days = 21; Seoul midnight becomes 18/6 days; same-day reload stays 18 without a write",
+    "Exhausted supply floors at zero; a future start retains full supply and explicitly shows the start date",
+    "Authenticated actions show the scan start, account medicine questions, and explicit medicine selection for interactions",
+    "Home avoids horizontal overflow at mobile widths 320, 375, 390, 430, including enlarged text",
+    "Cross-tab UI sign-out clears medicine names, counts and plan editor; no mutation occurs after logout"
+  ],
+  "errors": [],
+  "planRequests": [
+    {
+      "itemSeq": "999000001",
+      "plan": {
+        "startDate": "2026-11-07",
+        "daysSupply": 7,
+        "dosesPerDay": null,
+        "unitsPerDose": null,
+        "unitLabel": null,
+        "timezone": "Asia/Seoul",
+        "reminderTimes": [],
+        "reminderEnabled": false
+      }
+    },
+    {
+      "itemSeq": "999000001",
+      "plan": {
+        "startDate": "2026-11-07",
+        "daysSupply": 7,
+        "dosesPerDay": 2,
+        "unitsPerDose": 1.5,
+        "unitLabel": "정",
+        "timezone": "Asia/Seoul",
+        "reminderTimes": [],
+        "reminderEnabled": false
+      }
+    }
+  ],
+  "realWrites": 0,
+  "passed": true,
+  "checkedAt": "2026-11-19T00:52:02.317Z"
+}

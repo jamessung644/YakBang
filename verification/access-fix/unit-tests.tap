@@ -1,0 +1,722 @@
+
+> yakbang@0.1.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: auth infrastructure failures and rate limits are unavailable, never invalid sessions
+ok 1 - auth infrastructure failures and rate limits are unavailable, never invalid sessions
+  ---
+  duration_ms: 15.24325
+  type: 'test'
+  ...
+# Subtest: every auth request is bounded and sends only the supplied user token to the configured service
+ok 2 - every auth request is bounded and sends only the supplied user token to the configured service
+  ---
+  duration_ms: 5.892375
+  type: 'test'
+  ...
+# Subtest: actual rejected sessions remain invalid, and email identities do not become Google identities
+ok 3 - actual rejected sessions remain invalid, and email identities do not become Google identities
+  ---
+  duration_ms: 2.913208
+  type: 'test'
+  ...
+# Subtest: middleware returns 503 on auth outage without calling protected data services
+ok 4 - middleware returns 503 on auth outage without calling protected data services
+  ---
+  duration_ms: 12.659792
+  type: 'test'
+  ...
+# Subtest: catalog requests are read-only and carry each caller token, never an admin key or shared token
+ok 5 - catalog requests are read-only and carry each caller token, never an admin key or shared token
+  ---
+  duration_ms: 29.908958
+  type: 'test'
+  ...
+# Subtest: wildcards, filter grammar, control characters, excessive queries and empty tokens make no requests
+ok 6 - wildcards, filter grammar, control characters, excessive queries and empty tokens make no requests
+  ---
+  duration_ms: 0.990542
+  type: 'test'
+  ...
+# Subtest: ingredient Korean aliases use exact ingredient names and deduplicate source rows
+ok 7 - ingredient Korean aliases use exact ingredient names and deduplicate source rows
+  ---
+  duration_ms: 0.330416
+  type: 'test'
+  ...
+# Subtest: ingredient and food caps are explicit, even if many source rows collapse into one ingredient
+ok 8 - ingredient and food caps are explicit, even if many source rows collapse into one ingredient
+  ---
+  duration_ms: 1.816583
+  type: 'test'
+  ...
+# Subtest: evidence uses exact ingredient names, preserves original source, and rejects unsafe source links
+ok 9 - evidence uses exact ingredient names, preserves original source, and rejects unsafe source links
+  ---
+  duration_ms: 0.382416
+  type: 'test'
+  ...
+# Subtest: food matching uses direct words and explicit synonyms, excludes milk thistle, and never infers composition
+ok 10 - food matching uses direct words and explicit synonyms, excludes milk thistle, and never infers composition
+  ---
+  duration_ms: 6.34025
+  type: 'test'
+  ...
+# Subtest: evidence pagination keeps later matches and marks the bounded read as incomplete
+ok 11 - evidence pagination keeps later matches and marks the bounded read as incomplete
+  ---
+  duration_ms: 1.347209
+  type: 'test'
+  ...
+# Subtest: food details keep zero distinct from unknown and do not manufacture supplement nutrient quantities
+ok 12 - food details keep zero distinct from unknown and do not manufacture supplement nutrient quantities
+  ---
+  duration_ms: 0.432708
+  type: 'test'
+  ...
+# Subtest: not found, ambiguity, malformed records and upstream failures remain distinct from successful empty evidence
+ok 13 - not found, ambiguity, malformed records and upstream failures remain distinct from successful empty evidence
+  ---
+  duration_ms: 0.893084
+  type: 'test'
+  ...
+# Subtest: DrugBank exact ester identity wins and verified synonyms are only a fallback
+ok 14 - DrugBank exact ester identity wins and verified synonyms are only a fallback
+  ---
+  duration_ms: 13.779083
+  type: 'test'
+  ...
+# Subtest: a known ingredient without food evidence remains distinct from an unknown ingredient and a connection failure
+ok 15 - a known ingredient without food evidence remains distinct from an unknown ingredient and a connection failure
+  ---
+  duration_ms: 0.484167
+  type: 'test'
+  ...
+# Subtest: calendar estimates start with full supply, floor at zero and never decrement by opening again
+ok 16 - calendar estimates start with full supply, floor at zero and never decrement by opening again
+  ---
+  duration_ms: 23.644958
+  type: 'test'
+  ...
+# Subtest: local midnight rather than elapsed 24 hours handles both DST transitions and leap days
+ok 17 - local midnight rather than elapsed 24 hours handles both DST transitions and leap days
+  ---
+  duration_ms: 1.839167
+  type: 'test'
+  ...
+# Subtest: days-only or incomplete quantities never invent a remaining count
+ok 18 - days-only or incomplete quantities never invent a remaining count
+  ---
+  duration_ms: 0.925292
+  type: 'test'
+  ...
+# Subtest: untrusted plans reject impossible dates, unsafe ranges, invalid zones and ambiguous reminders
+ok 19 - untrusted plans reject impossible dates, unsafe ranges, invalid zones and ambiguous reminders
+  ---
+  duration_ms: 0.525625
+  type: 'test'
+  ...
+# Subtest: separates a full Korean product name, explicit strength and trailing ingredient without changing identity
+ok 20 - separates a full Korean product name, explicit strength and trailing ingredient without changing identity
+  ---
+  duration_ms: 2.03425
+  type: 'test'
+  ...
+# Subtest: preserves release/formulation and brand numbers rather than inferring equivalent products
+ok 21 - preserves release/formulation and brand numbers rather than inferring equivalent products
+  ---
+  duration_ms: 0.161625
+  type: 'test'
+  ...
+# Subtest: keeps complete combination strengths and concentrations without conversion or arithmetic
+ok 22 - keeps complete combination strengths and concentrations without conversion or arithmetic
+  ---
+  duration_ms: 0.254833
+  type: 'test'
+  ...
+# Subtest: unknown, incomplete and malformed identities remain intact
+ok 23 - unknown, incomplete and malformed identities remain intact
+  ---
+  duration_ms: 0.875292
+  type: 'test'
+  ...
+# Subtest: search keeps distinct strengths as explicit product choices rather than selecting the first hit
+ok 24 - search keeps distinct strengths as explicit product choices rather than selecting the first hit
+  ---
+  duration_ms: 17.683833
+  type: 'test'
+  ...
+# Subtest: strength spelling variants find official 밀리그람 names without removing the requested strength
+ok 25 - strength spelling variants find official 밀리그람 names without removing the requested strength
+  ---
+  duration_ms: 0.376958
+  type: 'test'
+  ...
+# Subtest: detail uses stable itemSeq and refuses unrelated records even if returned first
+ok 26 - detail uses stable itemSeq and refuses unrelated records even if returned first
+  ---
+  duration_ms: 1.113959
+  type: 'test'
+  ...
+# Subtest: a wrong detail product, or conflicting duplicate identity, is never presented as the selected medicine
+ok 27 - a wrong detail product, or conflicting duplicate identity, is never presented as the selected medicine
+  ---
+  duration_ms: 0.708291
+  type: 'test'
+  ...
+# Subtest: missing e약은요 and unavailable e약은요 stay distinguishable, and wrong joins cannot leak another product instructions
+ok 28 - missing e약은요 and unavailable e약은요 stay distinguishable, and wrong joins cannot leak another product instructions
+  ---
+  duration_ms: 5.343792
+  type: 'test'
+  ...
+# Subtest: official permit XML is an exact-product fallback when patient leaflet is absent
+ok 29 - official permit XML is an exact-product fallback when patient leaflet is absent
+  ---
+  duration_ms: 0.192334
+  type: 'test'
+  ...
+# Subtest: incomplete paging, malformed rows, and official failure codes are errors rather than a claim of no results
+ok 30 - incomplete paging, malformed rows, and official failure codes are errors rather than a claim of no results
+  ---
+  duration_ms: 0.253167
+  type: 'test'
+  ...
+# Subtest: a partly unresolved combination never becomes a single-ingredient interaction lookup
+ok 31 - a partly unresolved combination never becomes a single-ingredient interaction lookup
+  ---
+  duration_ms: 0.092083
+  type: 'test'
+  ...
+# Subtest: official ingredient names retain salts and esters for exact DrugBank lookup
+ok 32 - official ingredient names retain salts and esters for exact DrugBank lookup
+  ---
+  duration_ms: 0.262916
+  type: 'test'
+  ...
+# Subtest: official product results preserve complete ingredients instead of resolving catalog aliases early
+ok 33 - official product results preserve complete ingredients instead of resolving catalog aliases early
+  ---
+  duration_ms: 0.276042
+  type: 'test'
+  ...
+# Subtest: private listing sends the current user token and owner filter, without returning owner identifiers
+ok 34 - private listing sends the current user token and owner filter, without returning owner identifiers
+  ---
+  duration_ms: 18.136042
+  type: 'test'
+  ...
+# Subtest: saving a user-entered plan patches only that plan on the exact owned medicine; null removes it
+ok 35 - saving a user-entered plan patches only that plan on the exact owned medicine; null removes it
+  ---
+  duration_ms: 14.351917
+  type: 'test'
+  ...
+# Subtest: only verified product display metadata is inserted; photos, dose, sections and learning flags are excluded
+ok 36 - only verified product display metadata is inserted; photos, dose, sections and learning flags are excluded
+  ---
+  duration_ms: 1.641084
+  type: 'test'
+  ...
+# Subtest: repeated registration returns the existing row without resetting its completion or overwriting product fields
+ok 37 - repeated registration returns the existing row without resetting its completion or overwriting product fields
+  ---
+  duration_ms: 1.132292
+  type: 'test'
+  ...
+# Subtest: exact product ownership is checked on read, insert and delete responses
+ok 38 - exact product ownership is checked on read, insert and delete responses
+  ---
+  duration_ms: 2.234208
+  type: 'test'
+  ...
+# Subtest: deleting one medicine always scopes both user and stable product ID, and missing rows are harmless
+ok 39 - deleting one medicine always scopes both user and stable product ID, and missing rows are harmless
+  ---
+  duration_ms: 0.408958
+  type: 'test'
+  ...
+# Subtest: learning completion changes only learned_at and requires a matching saved medicine
+ok 40 - learning completion changes only learned_at and requires a matching saved medicine
+  ---
+  duration_ms: 0.791333
+  type: 'test'
+  ...
+# Subtest: unsafe identities and invalid official product metadata never reach the database
+ok 41 - unsafe identities and invalid official product metadata never reach the database
+  ---
+  duration_ms: 0.230292
+  type: 'test'
+  ...
+# Subtest: pagination preserves complete results and does not silently mix another account
+ok 42 - pagination preserves complete results and does not silently mix another account
+  ---
+  duration_ms: 1.114708
+  type: 'test'
+  ...
+# Subtest: missing medicines differ from schema failures, malformed records and transport errors
+ok 43 - missing medicines differ from schema failures, malformed records and transport errors
+  ---
+  duration_ms: 1.172792
+  type: 'test'
+  ...
+# Subtest: anonymous visitors cannot access personal lists, registration or personalized questions
+ok 44 - anonymous visitors cannot access personal lists, registration or personalized questions
+  ---
+  duration_ms: 35.22025
+  type: 'test'
+  ...
+# Subtest: registration accepts only a product identifier and re-fetches its official identity before saving
+ok 45 - registration accepts only a product identifier and re-fetches its official identity before saving
+  ---
+  duration_ms: 12.002
+  type: 'test'
+  ...
+# Subtest: personal material and question generation require an owned registration, even for valid Google sessions
+ok 46 - personal material and question generation require an owned registration, even for valid Google sessions
+  ---
+  duration_ms: 5.876542
+  type: 'test'
+  ...
+# Subtest: registered medicine returns its actual material status instead of a generic personalized substitute
+ok 47 - registered medicine returns its actual material status instead of a generic personalized substitute
+  ---
+  duration_ms: 17.466542
+  type: 'test'
+  ...
+# Subtest: medication plan endpoint requires authentication, rejects extra identity fields and forwards only the verified owner
+ok 48 - medication plan endpoint requires authentication, rejects extra identity fields and forwards only the verified owner
+  ---
+  duration_ms: 26.762083
+  type: 'test'
+  ...
+# Subtest: registered product lessons preserve whole official sections and their qualifications, never usage instructions
+ok 49 - registered product lessons preserve whole official sections and their qualifications, never usage instructions
+  ---
+  duration_ms: 0.976042
+  type: 'test'
+  ...
+# Subtest: long official prose, missing facts, duplicate cards and unknown provenance cannot become short invented lessons
+ok 50 - long official prose, missing facts, duplicate cards and unknown provenance cannot become short invented lessons
+  ---
+  duration_ms: 0.214958
+  type: 'test'
+  ...
+# Subtest: dose-related text is excluded even when it appears in a short precaution section
+ok 51 - dose-related text is excluded even when it appears in a short precaution section
+  ---
+  duration_ms: 0.082291
+  type: 'test'
+  ...
+# Subtest: invalid IDs and mismatched official identity are rejected before any AI request
+ok 52 - invalid IDs and mismatched official identity are rejected before any AI request
+  ---
+  duration_ms: 0.281333
+  type: 'test'
+  ...
+# Subtest: insufficient evidence gives a non-retryable structured error and does not call AI
+ok 53 - insufficient evidence gives a non-retryable structured error and does not call AI
+  ---
+  duration_ms: 0.073041
+  type: 'test'
+  ...
+# Subtest: personalized quiz uses the existing generation and independent review while public lesson IDs remain closed
+ok 54 - personalized quiz uses the existing generation and independent review while public lesson IDs remain closed
+  ---
+  duration_ms: 13.802583
+  type: 'test'
+  ...
+# Subtest: malformed server lessons are rejected without provider calls
+ok 55 - malformed server lessons are rejected without provider calls
+  ---
+  duration_ms: 2.010459
+  type: 'test'
+  ...
+# Subtest: personalized questions cannot introduce other illnesses as distractors even if the provider ignores its schema
+ok 56 - personalized questions cannot introduce other illnesses as distractors even if the provider ignores its schema
+  ---
+  duration_ms: 2.629625
+  type: 'test'
+  ...
+# Subtest: always choosing yes cannot pass a personalized quiz because its answer meanings must be balanced
+ok 57 - always choosing yes cannot pass a personalized quiz because its answer meanings must be balanced
+  ---
+  duration_ms: 0.749708
+  type: 'test'
+  ...
+# Subtest: chronic prescription medicine can teach its complete official ingredient label and short permit storage
+ok 58 - chronic prescription medicine can teach its complete official ingredient label and short permit storage
+  ---
+  duration_ms: 1.279834
+  type: 'test'
+  ...
+# Subtest: two negations in one personalized question are rejected before review
+ok 59 - two negations in one personalized question are rejected before review
+  ---
+  duration_ms: 1.67575
+  type: 'test'
+  ...
+# Subtest: recognition returns editable product-name candidates without inferring prescription schedules or confidence
+ok 60 - recognition returns editable product-name candidates without inferring prescription schedules or confidence
+  ---
+  duration_ms: 22.256417
+  type: 'test'
+  ...
+# Subtest: readable words without medicine candidates do not get fabricated identities
+ok 61 - readable words without medicine candidates do not get fabricated identities
+  ---
+  duration_ms: 0.2045
+  type: 'test'
+  ...
+# Subtest: isolated pill marks stay separate from medicine identities and omit personal/dose-like text
+ok 62 - isolated pill marks stay separate from medicine identities and omit personal/dose-like text
+  ---
+  duration_ms: 0.571333
+  type: 'test'
+  ...
+# Subtest: MIME mismatch, invalid base64, and oversized images are blocked before external upload
+ok 63 - MIME mismatch, invalid base64, and oversized images are blocked before external upload
+  ---
+  duration_ms: 2.306833
+  type: 'test'
+  ...
+# Subtest: upstream errors cannot expose provider secrets or become an empty successful result
+ok 64 - upstream errors cannot expose provider secrets or become an empty successful result
+  ---
+  duration_ms: 1.085667
+  type: 'test'
+  ...
+# Subtest: empty OCR results explain that the photo needs printed medication names
+ok 65 - empty OCR results explain that the photo needs printed medication names
+  ---
+  duration_ms: 0.394083
+  type: 'test'
+  ...
+# Subtest: unreadable storage and unsupported versions start fresh
+ok 66 - unreadable storage and unsupported versions start fresh
+  ---
+  duration_ms: 1.739417
+  type: 'test'
+  ...
+# Subtest: valid fields survive alongside malformed nested storage
+ok 67 - valid fields survive alongside malformed nested storage
+  ---
+  duration_ms: 0.668583
+  type: 'test'
+  ...
+# Subtest: reserved keys cannot mutate prototypes
+ok 68 - reserved keys cannot mutate prototypes
+  ---
+  duration_ms: 0.201542
+  type: 'test'
+  ...
+# Subtest: wrong answers enter review once and a correct retry removes them
+ok 69 - wrong answers enter review once and a correct retry removes them
+  ---
+  duration_ms: 0.13575
+  type: 'test'
+  ...
+# Subtest: completing twice does not inflate progress and clears resume
+ok 70 - completing twice does not inflate progress and clears resume
+  ---
+  duration_ms: 0.131042
+  type: 'test'
+  ...
+# Subtest: bookmarks toggle without changing prior state
+ok 71 - bookmarks toggle without changing prior state
+  ---
+  duration_ms: 0.052708
+  type: 'test'
+  ...
+# Subtest: resume survives serialization but invalid positions are rejected
+ok 72 - resume survives serialization but invalid positions are rejected
+  ---
+  duration_ms: 6.701834
+  type: 'test'
+  ...
+# Subtest: default study date follows local calendar even when UTC day differs
+ok 73 - default study date follows local calendar even when UTC day differs
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: generated question identity and review survive serialization; replacing changed material removes obsolete references
+ok 74 - generated question identity and review survive serialization; replacing changed material removes obsolete references
+  ---
+  duration_ms: 2.067041
+  type: 'test'
+  ...
+# Subtest: persisted AI question tampering, duplicated answers and invented evidence cannot be restored
+ok 75 - persisted AI question tampering, duplicated answers and invented evidence cannot be restored
+  ---
+  duration_ms: 0.727708
+  type: 'test'
+  ...
+# Subtest: API retry flags are retained and raw network or HTML response details stay out of learner messages
+ok 76 - API retry flags are retained and raw network or HTML response details stay out of learner messages
+  ---
+  duration_ms: 16.864083
+  type: 'test'
+  ...
+# Subtest: no voice, remote Korean and local non-Korean voices are never a speech fallback
+ok 77 - no voice, remote Korean and local non-Korean voices are never a speech fallback
+  ---
+  duration_ms: 0.418875
+  type: 'test'
+  ...
+# Subtest: speech waits for explicit play, retains complete text, and supports pause, resume and stop
+ok 78 - speech waits for explicit play, retains complete text, and supports pause, resume and stop
+  ---
+  duration_ms: 0.122542
+  type: 'test'
+  ...
+# Subtest: Android pause-ending behavior offers an explicit restart instead of claiming a successful resume
+ok 79 - Android pause-ending behavior offers an explicit restart instead of claiming a successful resume
+  ---
+  duration_ms: 0.069291
+  type: 'test'
+  ...
+# Subtest: switching readers stops the old one and later unmounting it does not interrupt the active reader
+ok 80 - switching readers stops the old one and later unmounting it does not interrupt the active reader
+  ---
+  duration_ms: 0.063042
+  type: 'test'
+  ...
+# Subtest: engine errors leave text available and the disposed controller cannot restart speech
+ok 81 - engine errors leave text available and the disposed controller cannot restart speech
+  ---
+  duration_ms: 0.092541
+  type: 'test'
+  ...
+# Subtest: current-minute reminders use the plan timezone, include the start date, and end after the last date
+ok 82 - current-minute reminders use the plan timezone, include the start date, and end after the last date
+  ---
+  duration_ms: 10.89775
+  type: 'test'
+  ...
+# Subtest: invalid, disabled, unknown, and empty plans never become reminders
+ok 83 - invalid, disabled, unknown, and empty plans never become reminders
+  ---
+  duration_ms: 0.293625
+  type: 'test'
+  ...
+# Subtest: DST nonexistent times are skipped, and duplicated fall-back times notify only once
+ok 84 - DST nonexistent times are skipped, and duplicated fall-back times notify only once
+  ---
+  duration_ms: 0.695417
+  type: 'test'
+  ...
+# Subtest: next reminder chooses the nearest future time across different timezones and unordered times
+ok 85 - next reminder chooses the nearest future time across different timezones and unordered times
+  ---
+  duration_ms: 0.2275
+  type: 'test'
+  ...
+# Subtest: calendar export carries actual UTC instants across DST and no drug/account data
+ok 86 - calendar export carries actual UTC instants across DST and no drug/account data
+  ---
+  duration_ms: 2.162625
+  type: 'test'
+  ...
+# Subtest: native scheduling verifies pending items, replaces only owned reminders, and clears disabled plans
+ok 87 - native scheduling verifies pending items, replaces only owned reminders, and clears disabled plans
+  ---
+  duration_ms: 0.52825
+  type: 'test'
+  ...
+# Subtest: denied notifications and denied Android exact alarms never silently schedule
+ok 88 - denied notifications and denied Android exact alarms never silently schedule
+  ---
+  duration_ms: 0.134333
+  type: 'test'
+  ...
+# Subtest: native capacity is explicit and never claims the unqueued remainder is scheduled
+ok 89 - native capacity is explicit and never claims the unqueued remainder is scheduled
+  ---
+  duration_ms: 3.342958
+  type: 'test'
+  ...
+# Subtest: refreshing an unchanged native plan keeps existing alarms and schedules only new instants
+ok 90 - refreshing an unchanged native plan keeps existing alarms and schedules only new instants
+  ---
+  duration_ms: 0.959042
+  type: 'test'
+  ...
+# Subtest: native per-medicine lookahead selects the global earliest sixty unique instants across unsorted overlapping plans
+ok 91 - native per-medicine lookahead selects the global earliest sixty unique instants across unsorted overlapping plans
+  ---
+  duration_ms: 7.592334
+  type: 'test'
+  ...
+# Subtest: logout during OS scheduling cancels the stale result before the operation resolves
+ok 92 - logout during OS scheduling cancels the stale result before the operation resolves
+  ---
+  duration_ms: 0.375084
+  type: 'test'
+  ...
+# Subtest: a never-settling operation is aborted and bounded, even when it ignores cancellation
+ok 93 - a never-settling operation is aborted and bounded, even when it ignores cancellation
+  ---
+  duration_ms: 10.999083
+  type: 'test'
+  ...
+# Subtest: response-body stalls become retryable auth failures rather than rejected sessions
+ok 94 - response-body stalls become retryable auth failures rather than rejected sessions
+  ---
+  duration_ms: 13.1675
+  type: 'test'
+  ...
+# Subtest: auth transport failures hide details and preserve actual authorization rejection statuses
+ok 95 - auth transport failures hide details and preserve actual authorization rejection statuses
+  ---
+  duration_ms: 0.638416
+  type: 'test'
+  ...
+# Subtest: caller cancellation rejects immediately without waiting for the deadline
+ok 96 - caller cancellation rejects immediately without waiting for the deadline
+  ---
+  duration_ms: 0.197375
+  type: 'test'
+  ...
+# Subtest: late operation completion does not replace a timeout result
+ok 97 - late operation completion does not replace a timeout result
+  ---
+  duration_ms: 11.104
+  type: 'test'
+  ...
+# Subtest: empty queries list the catalogue without mutating it
+ok 98 - empty queries list the catalogue without mutating it
+  ---
+  duration_ms: 0.552375
+  type: 'test'
+  ...
+# Subtest: normalizes case, Unicode width and whitespace in both fields
+ok 99 - normalizes case, Unicode width and whitespace in both fields
+  ---
+  duration_ms: 0.477875
+  type: 'test'
+  ...
+# Subtest: medicine and food criteria must match the same record
+ok 100 - medicine and food criteria must match the same record
+  ---
+  duration_ms: 0.072917
+  type: 'test'
+  ...
+# Subtest: only declared aliases and literal partial searches match
+ok 101 - only declared aliases and literal partial searches match
+  ---
+  duration_ms: 0.109083
+  type: 'test'
+  ...
+# Subtest: generates then separately verifies, deduplicates in flight and caches only verified output
+ok 102 - generates then separately verifies, deduplicates in flight and caches only verified output
+  ---
+  duration_ms: 6.596083
+  type: 'test'
+  ...
+# Subtest: fabricated evidence is regenerated once, never reviewed or returned when still invalid
+ok 103 - fabricated evidence is regenerated once, never reviewed or returned when still invalid
+  ---
+  duration_ms: 0.715541
+  type: 'test'
+  ...
+# Subtest: invalid structure or output gets one fresh generation followed by verification before caching
+ok 104 - invalid structure or output gets one fresh generation followed by verification before caching
+  ---
+  duration_ms: 2.638125
+  type: 'test'
+  ...
+# Subtest: a failed review regenerates and verifies the fresh questions once before returning them
+ok 105 - a failed review regenerates and verifies the fresh questions once before returning them
+  ---
+  duration_ms: 1.19175
+  type: 'test'
+  ...
+# Subtest: two failed reviews are not returned or cached, then manual retry observes cooldown
+ok 106 - two failed reviews are not returned or cached, then manual retry observes cooldown
+  ---
+  duration_ms: 1.218958
+  type: 'test'
+  ...
+# Subtest: verification requires every check and both distinct question indexes
+ok 107 - verification requires every check and both distinct question indexes
+  ---
+  duration_ms: 0.129166
+  type: 'test'
+  ...
+# Subtest: missing credentials, unknown lessons, upstream errors and incomplete output never become static questions
+ok 108 - missing credentials, unknown lessons, upstream errors and incomplete output never become static questions
+  ---
+  duration_ms: 1.244833
+  type: 'test'
+  ...
+# Subtest: source digest changes with card facts or source metadata
+ok 109 - source digest changes with card facts or source metadata
+  ---
+  duration_ms: 0.256708
+  type: 'test'
+  ...
+# Subtest: all full-card quote choices fit the grounded quote length limits
+ok 110 - all full-card quote choices fit the grounded quote length limits
+  ---
+  duration_ms: 0.444167
+  type: 'test'
+  ...
+# Subtest: random option ordering preserves the actual correct answer and leaves the source untouched
+ok 111 - random option ordering preserves the actual correct answer and leaves the source untouched
+  ---
+  duration_ms: 0.405375
+  type: 'test'
+  ...
+# Subtest: provider configuration failures cannot invite endless learner retries
+ok 112 - provider configuration failures cannot invite endless learner retries
+  ---
+  duration_ms: 0.786167
+  type: 'test'
+  ...
+# Subtest: provider rate limits and network failures are not automatically retried even after a rejected generation
+ok 113 - provider rate limits and network failures are not automatically retried even after a rejected generation
+  ---
+  duration_ms: 0.67825
+  type: 'test'
+  ...
+# Subtest: HTTP boundary rejects arbitrary facts, wrong methods, cross origins, oversized and malformed requests
+ok 114 - HTTP boundary rejects arbitrary facts, wrong methods, cross origins, oversized and malformed requests
+  ---
+  duration_ms: 30.785458
+  type: 'test'
+  ...
+# Subtest: all data and photo routes reject anonymous requests before touching upstream services
+ok 115 - all data and photo routes reject anonymous requests before touching upstream services
+  ---
+  duration_ms: 22.755083
+  type: 'test'
+  ...
+# Subtest: expired and non-Google identities cannot use search
+ok 116 - expired and non-Google identities cannot use search
+  ---
+  duration_ms: 5.467666
+  type: 'test'
+  ...
+# Subtest: verified Google identity passes user token to DB service and responses are not cached
+ok 117 - verified Google identity passes user token to DB service and responses are not cached
+  ---
+  duration_ms: 1.165916
+  type: 'test'
+  ...
+# Subtest: cross-origin photo requests and oversized bodies cannot spend OCR quota
+ok 118 - cross-origin photo requests and oversized bodies cannot spend OCR quota
+  ---
+  duration_ms: 13.680584
+  type: 'test'
+  ...
+1..118
+# tests 118
+# suites 0
+# pass 118
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 461.821458

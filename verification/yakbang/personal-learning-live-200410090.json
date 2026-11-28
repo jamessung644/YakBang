@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-11-06T07:53:57.213Z",
+  "itemSeq": "200410090",
+  "realPatientData": false,
+  "scope": "Live MFDS official short patient leaflet → Gemini generation → separate Gemini review. Direct service verification, not authenticated user-flow verification.",
+  "material": {
+    "lesson": {
+      "id": "medicine-200410090",
+      "category": "기본부터",
+      "title": "내 약과 조금 더 친해지기",
+      "subtitle": "리피토정10밀리그램(아토르바스타틴칼슘삼수화물)",
+      "minutes": 3,
+      "icon": "pill",
+      "color": "blue",
+      "intro": "리피토정10밀리그램(아토르바스타틴칼슘삼수화물)의 공식 설명을 읽고 이해한 내용을 확인해요. 복용량을 정하는 학습은 아니에요.",
+      "cards": [
+        {
+          "title": "이 약의 성분 이름을 알아봐요",
+          "body": "식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.",
+          "takeaway": "성분 표기를 줄이거나 바꾸지 않았어요."
+        },
+        {
+          "title": "어디에 보관하면 될까요?",
+          "body": "식약처의 보관 안내: 기밀용기, 실온보관",
+          "takeaway": "식약처 공식 설명의 원문이에요."
+        }
+      ],
+      "sources": [
+        {
+          "label": "식품의약품안전처 · 리피토정10밀리그램(아토르바스타틴칼슘삼수화물)",
+          "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200410090"
+        }
+      ]
+    },
+    "status": "ready"
+  },
+  "quiz": {
+    "id": "quiz-43e82b5f-59ab-4079-ab50-65a64039afff",
+    "lessonId": "medicine-200410090",
+    "generatedAt": "2026-11-06T07:54:13.726Z",
+    "model": "gemini-3.8-flash",
+    "sourceDigest": "b9698d2d5eeea0b2e3207a5d0abb59ac38c59e546001805ef513dbb219114100",
+    "questions": [
+      {
+        "prompt": "식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”이에요. 맞을까요?",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answerIndex": 0,
+        "explanation": "식약처에 등록된 이 약의 공식 성분명은 줄이거나 바꾸지 않은 “아토르바스타틴칼슘삼수화물”이 맞아요.",
+        "misconception": "이 약의 식약처 등록 성분명이 “아토르바스타틴칼슘삼수화물”이 아니라고 생각하는 것은 잘못이에요.",
+        "evidenceCardIndex": 0,
+        "evidenceQuote": "이 약의 성분 이름을 알아봐요\n식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.\n성분 표기를 줄이거나 바꾸지 않았어요.",
+        "id": "quiz-43e82b5f-59ab-4079-ab50-65a64039afff-q1"
+      },
+      {
+        "prompt": "식약처의 보관 안내에 따르면 이 약은 실온에 보관하면 안 돼요. 맞을까요?",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answerIndex": 1,
+        "explanation": "식약처 공식 보관 안내에 따르면 이 약은 기밀용기에 담아 실온에 보관해야 해요.",
+        "misconception": "식약처의 공식 안내에서는 이 약을 실온에 보관하도록 안내하고 있어요.",
+        "evidenceCardIndex": 1,
+        "evidenceQuote": "어디에 보관하면 될까요?\n식약처의 보관 안내: 기밀용기, 실온보관\n식약처 공식 설명의 원문이에요.",
+        "id": "quiz-43e82b5f-59ab-4079-ab50-65a64039afff-q2"
+      }
+    ]
+  },
+  "providerCalls": [
+    {
+      "kind": "generation",
+      "status": 200
+    },
+    {
+      "kind": "review",
+      "status": 200
+    }
+  ],
+  "status": "passed",
+  "manualSourceReview": {
+    "checkedAt": "2026-11-06T07:55:12.542073+00:00",
+    "reviewedQuestions": 2,
+    "sourceGrounded": true,
+    "newMedicalEntities": false,
+    "balancedAnswerMeanings": true,
+    "doubleNegativePrompts": false,
+    "scope": "Manually compared this generated sample with its displayed official source cards; this is not clinical validation or evidence of improved learning outcomes."
+  }
+}

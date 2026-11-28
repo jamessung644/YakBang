@@ -1,0 +1,29 @@
+.reminder-settings{display:flex;flex-direction:column;gap:12px;min-width:0}
+.reminder-device,.reminder-card,.reminder-calendar{padding:24px;background:#fff;border-radius:28px;color:var(--phone-ink,#191f28)}
+.reminder-device{display:flex;align-items:flex-start;gap:14px}
+.reminder-device>svg{flex:none;margin-top:3px;color:var(--phone-blue,#1b64da)}
+.reminder-device strong{font-size:1.25rem;font-weight:650}
+.reminder-device p,.reminder-calendar p,.reminder-status{font-size:var(--label-size,1.125rem);line-height:1.7;margin-top:8px;color:var(--phone-muted,#4e5968)}
+.reminder-card{min-width:0;display:flex;flex-direction:column;gap:20px}
+.reminder-card h2{font-size:1.375rem;line-height:1.6;overflow-wrap:anywhere;margin:0}
+.reminder-toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:1.25rem}
+.reminder-toggle input{appearance:none;-webkit-appearance:none;flex:0 0 50px;width:50px;height:30px;margin:0;border:0;border-radius:20px;background:#8b95a1;position:relative;cursor:pointer}
+.reminder-toggle input:before{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s ease}
+.reminder-toggle input:checked{background:var(--phone-blue,#1b64da)}
+.reminder-toggle input:checked:before{transform:translateX(20px)}
+.reminder-times{display:flex;flex-direction:column;gap:16px}
+.reminder-times>div{display:flex;align-items:flex-end;gap:12px}
+.reminder-times label{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;font-size:var(--label-size,1.125rem)}
+.reminder-times input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:60px;border:1px solid #d1d6db;border-radius:16px;padding:15px 16px;background:#f9fafb;color:var(--phone-ink,#191f28);font:inherit;font-size:1.375rem}
+.reminder-delete-time{flex:0 0 60px;height:60px;display:grid;place-items:center;border:0;border-radius:16px;background:#f2f4f6;color:var(--phone-muted,#4e5968)}
+.reminder-time-actions{display:flex;flex-wrap:wrap;gap:12px}
+.reminder-time-actions .button{flex:1;min-width:90px}
+.reminder-timezone{font-size:var(--label-size,1.125rem);color:var(--phone-muted,#4e5968);overflow-wrap:anywhere;margin:0}
+.reminder-calendar summary{min-height:56px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:var(--label-size,1.125rem);font-weight:600}
+.reminder-calendar .button{margin-top:16px;width:100%}
+.reminder-due{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);z-index:100;width:calc(100% - 24px);max-width:456px;box-sizing:border-box;padding:14px 16px;display:flex;align-items:center;gap:12px;border:1px solid #c9e2ff;background:#e8f3ff;color:var(--phone-ink,#191f28);border-radius:24px;box-shadow:0 4px 18px #191f281a;font-size:1.25rem;line-height:1.6}
+.reminder-due>svg{flex:none;color:var(--phone-blue,#1b64da)}
+.reminder-due span{flex:1}
+.reminder-due button{min-width:56px;min-height:56px;background:transparent;border:0;color:inherit}
+@media(max-width:359px){.reminder-device,.reminder-card,.reminder-calendar{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.reminder-toggle input:before{transition:none}}

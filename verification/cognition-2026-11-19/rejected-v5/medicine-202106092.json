@@ -1,0 +1,43 @@
+{
+  "id": "medicine-202106092",
+  "status": 200,
+  "model": "gemini-3.8-flash",
+  "sourceDigest": "e1cdf9dc59f59a35dd5103431e0a82849b61a8302acfc2349aa8d15f2d3e6c49",
+  "questions": [
+    {
+      "prompt": "가족에게 약 설명서에 적힌 효능을 알려줄 때, 이 약을 쓸 수 있다고 적힌 증상은 무엇일까요?",
+      "options": [
+        "감기로 인한 발열이나 두통, 근육통",
+        "소화 불량으로 인한 더부룩함이나 복통"
+      ],
+      "answerIndex": 0,
+      "explanation": "설명서에 따르면 이 약은 감기로 인한 발열 및 통증, 두통, 근육통 등에 사용합니다.",
+      "misconception": "소화 불량이나 속 쓰림에 쓴다는 내용은 자료에 없으므로 발열과 통증에 쓰는 약임을 확인해야 합니다.",
+      "evidenceCardIndex": 0,
+      "evidenceQuote": "이 약은 어떤 약일까요?\n이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-8aa63251-ac06-4330-a9fb-30de9fc46df6-q1"
+    },
+    {
+      "prompt": "집에서 이 약을 안전하게 보관할 장소를 고를 때 확인해야 할 올바른 방법은 무엇일까요?",
+      "options": [
+        "어린이의 손이 닿지 않는 실온 장소",
+        "어린이가 쉽게 꺼낼 수 있는 낮은 탁자"
+      ],
+      "answerIndex": 0,
+      "explanation": "이 약은 실온에서 보관하고 어린이의 손이 닿지 않는 곳에 두어야 합니다.",
+      "misconception": "어린이가 쉽게 만질 수 있는 곳에 두면 위험하므로 손이 닿지 않는 높은 곳이나 안전한 실온에 두어야 합니다.",
+      "evidenceCardIndex": 1,
+      "evidenceQuote": "어디에 보관하면 될까요?\n실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오.\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-8aa63251-ac06-4330-a9fb-30de9fc46df6-q2"
+    }
+  ],
+  "generatedAt": "2026-11-19T04:51:03.682Z",
+  "source": [
+    {
+      "label": "식품의약품안전처 · 타이레놀정500밀리그람(아세트아미노펜)",
+      "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092"
+    }
+  ],
+  "route": "official public leaflet snapshot, actual personal quiz service",
+  "elapsedSeconds": 14.7
+}

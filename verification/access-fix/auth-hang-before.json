@@ -1,0 +1,19 @@
+{
+  "scope": "Isolated fake expired session; no real user, auth server or database requests",
+  "cases": [
+    {
+      "scenario": "config-never-responds",
+      "simulatedElapsedMs": 120000,
+      "refreshRequests": 0,
+      "body": "잠시만 기다려 주세요.",
+      "stuck": true
+    },
+    {
+      "scenario": "refresh-never-responds",
+      "simulatedElapsedMs": 120000,
+      "refreshRequests": 1,
+      "body": "잠시만 기다려 주세요.",
+      "stuck": true
+    }
+  ]
+}

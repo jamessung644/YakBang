@@ -1,0 +1,56 @@
+{
+  "scope": "UI-only replay: fake Google session, intercepted APIs, synthetic image, no real photo upload, registration, DB write or live interaction claim.",
+  "checkedAt": "2026-11-08T12:14:56.965Z",
+  "checks": [
+    "Guest scan has one Google action and no authenticated request or duplicated page heading",
+    "Photo chosen locally → explicit Google notice/read → editable OCR name → unselected exact product candidates → confirmation checkbox → one exact-ID save → dose-days setup link",
+    "Unverified pill OCR marks and no-text 422 both lead to packaging/pharmacist/manual fallback; no invented identity or imprint-to-product search",
+    "Drug selection stays on the left and food input on the right at the same height on 320px",
+    "Registered combination queries every verified ingredient; complete long source remains in disclosure, short Korean source unchanged; full MFDS product precautions disclosed with non-food-specific label; no-result is not safe; partial failure explicitly named; food edit clears stale result",
+    "Interaction flow also supports manual product-name search and candidate confirmation"
+  ],
+  "errors": [],
+  "requests": {
+    "photo": 3,
+    "search": [
+      "타이레놀정 500mg",
+      "타이레놀"
+    ],
+    "detail": [
+      "202106092",
+      "999999992"
+    ],
+    "save": [
+      {
+        "itemSeq": "202106092"
+      }
+    ],
+    "interactions": [
+      {
+        "ingredient": "fixture-ingredient-a",
+        "foodQuery": "자몽"
+      },
+      {
+        "ingredient": "fixture-ingredient-b",
+        "foodQuery": "자몽"
+      },
+      {
+        "ingredient": "fixture-ingredient-a",
+        "foodQuery": "우유"
+      },
+      {
+        "ingredient": "fixture-ingredient-b",
+        "foodQuery": "우유"
+      },
+      {
+        "ingredient": "fixture-ingredient-a",
+        "foodQuery": "술"
+      },
+      {
+        "ingredient": "fixture-ingredient-b",
+        "foodQuery": "술"
+      }
+    ]
+  },
+  "passed": true
+}

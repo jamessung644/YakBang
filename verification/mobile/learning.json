@@ -1,0 +1,9 @@
+{
+  "scope": "Fake Google session, saved public MFDS/Gemini material, intercepted API writes. No real account or clinical validation.",
+  "checks": [
+    "Home → registered medicine → two unchanged source cards → wrong answer → explanation → retry → complete → one save → revisit"
+  ],
+  "errors": [],
+  "learned": 1,
+  "passed": true
+}

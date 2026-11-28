@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-11-06T07:31:57.555Z",
+  "fixture": "verification/yakbang/photo-synthetic.png",
+  "realPatientData": false,
+  "flow": "Synthetic image → live Google Vision → live MFDS search → expected stable product ID detail",
+  "transport": "Direct service invocation; HTTP authentication is tested separately",
+  "ocr": {
+    "provider": "Google Cloud Vision",
+    "candidates": [
+      {
+        "name": "타이레놀정",
+        "strength": "500mg"
+      },
+      {
+        "name": "리피토정",
+        "strength": "10mg"
+      }
+    ],
+    "rawTextStored": false
+  },
+  "search": {
+    "candidateCount": 1,
+    "products": [
+      {
+        "itemSeq": "202106092",
+        "itemName": "타이레놀정500밀리그람(아세트아미노펜)"
+      }
+    ]
+  },
+  "detail": {
+    "itemSeq": "202106092",
+    "itemName": "타이레놀정500밀리그람(아세트아미노펜)",
+    "manufacturer": "켄뷰코리아판매유한회사",
+    "ingredientEng": [
+      "acetaminophen"
+    ],
+    "ingredientLabel": "아세트아미노펜",
+    "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092",
+    "detailStatus": "available",
+    "sectionLengths": {
+      "efficacy": 82,
+      "usage": 120,
+      "warnings": 309,
+      "precautions": 340,
+      "interactions": 74,
+      "sideEffects": 267,
+      "storage": 38
+    }
+  },
+  "status": "passed"
+}

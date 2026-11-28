@@ -1,0 +1,79 @@
+{
+  "scope": "Read-only actual MFDS and original Supabase DrugBank archive. Public product fixtures only; no account writes. Does not validate clinical safety.",
+  "checks": [
+    {
+      "ingredient": "Acetaminophen",
+      "food": "술",
+      "status": "matched",
+      "matchedIngredient": "Acetaminophen",
+      "count": 1,
+      "sources": [
+        "DrugBank 6.0 (보관본)"
+      ]
+    },
+    {
+      "ingredient": "paracetamol",
+      "food": "맥주",
+      "status": "matched",
+      "matchedIngredient": "Acetaminophen",
+      "count": 1,
+      "sources": [
+        "DrugBank 6.0 (보관본)"
+      ]
+    },
+    {
+      "ingredient": "amlodipine besylate",
+      "food": "자몽",
+      "status": "matched",
+      "matchedIngredient": "Amlodipine",
+      "count": 1,
+      "sources": [
+        "DrugBank 6.0 (보관본)"
+      ]
+    },
+    {
+      "ingredient": "Prednisolone acetate",
+      "food": "",
+      "status": "matched",
+      "matchedIngredient": "Prednisolone acetate",
+      "count": 2,
+      "sources": [
+        "DrugBank 6.0 (보관본)"
+      ]
+    },
+    {
+      "ingredient": "Ferrous sulfate anhydrous",
+      "food": "",
+      "status": "matched",
+      "matchedIngredient": "Ferrous sulfate anhydrous",
+      "count": 6,
+      "sources": [
+        "DrugBank 6.0 (보관본)"
+      ]
+    },
+    {
+      "ingredient": "Acetaminophen",
+      "food": "무알코올 맥주",
+      "status": "food_not_found",
+      "matchedIngredient": "Acetaminophen",
+      "count": 0,
+      "sources": []
+    },
+    {
+      "ingredient": "not-a-drug",
+      "food": "우유",
+      "status": "ingredient_not_found",
+      "matchedIngredient": null,
+      "count": 0,
+      "sources": []
+    },
+    {
+      "product": "타이레놀정500밀리그람(아세트아미노펜)",
+      "ingredient": "acetaminophen",
+      "food": "술",
+      "status": "matched",
+      "count": 1
+    }
+  ],
+  "passed": true
+}

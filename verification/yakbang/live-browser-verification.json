@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-11-06",
+  "surface": "Codex in-app browser at http://127.0.0.1:4317",
+  "method": "Observed actual UI via computer-use; no mocked auth or data responses",
+  "checks": {
+    "sameExistingSupabaseProjectRestored": true,
+    "googleOAuthPkceRoundTrip": true,
+    "returnedToSearchView": true,
+    "authenticatedMedicineSearch": true,
+    "exactProductDetail": true,
+    "authenticatedExistingDatabaseInteraction": true,
+    "authenticatedSyntheticPhotoOcr": true,
+    "recognizedEditableNamesAndStrengths": true,
+    "photoCandidateToOfficialProductDetail": true,
+    "anonymousApiRejectedInDevAndPreview": true,
+    "serverSecretsAbsentFromBrowserBundle": true,
+    "unitTestsPassed": 58,
+    "buildPassed": true
+  },
+  "exampleProducts": ["리피토정10밀리그램", "타이레놀정500밀리그람"],
+  "photoFixture": "photo-synthetic.png",
+  "realPatientPhotoUsed": false,
+  "secretsAndAccountIdentifiersRecorded": false,
+  "limitations": [
+    "Local implementation, not an external deployment",
+    "No clinical validation or real older-adult usability study",
+    "Original English interaction records remain in English",
+    "Learning records remain browser-local"
+  ]
+}

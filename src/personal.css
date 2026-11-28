@@ -1,0 +1,108 @@
+.my-medicines{background:#fff;border:1px solid #e2eaf3;border-radius:25px;padding:32px;margin:0 0 30px;min-width:0;color:#334d6c}
+.my-medicines.has-medicines{background:#edf4ff;border-color:#dce8f8}
+.my-medicines h2{font-size:1.875rem;line-height:1.5;color:#223e60;margin:7px 0 0;overflow-wrap:anywhere}
+.my-medicines h2[tabindex]{outline:none;scroll-margin-top:24px}
+.my-medicines h3{font-size:1.375rem;line-height:1.65;overflow-wrap:anywhere}
+.my-medicines p{overflow-wrap:anywhere}
+.my-medicines .button,.medicine-register .button{min-height:60px;font-size:1.125rem;line-height:1.6;padding:14px 21px;white-space:normal}
+.my-medicines .button.primary,.medicine-register .button.primary{background:#1f6ed4}
+.my-medicines .button.primary:disabled,.medicine-register .button.primary:disabled{background:#e8edf3;color:#62758e}
+.my-medicines-eyebrow{display:block;color:#496e9a;font-size:1rem;line-height:1.65;font-weight:550}
+.my-medicines-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.my-medicines-add{display:flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;min-height:56px;padding:12px 16px;border-radius:13px;color:#285f9f;background:#edf4ff;font-size:1.125rem;font-weight:600;line-height:1.6}
+.my-medicines-description{font-size:1.25rem;color:#526a87;line-height:1.85;margin-top:17px;max-width:800px}
+.my-medicines-loading{display:flex;align-items:center;gap:13px;color:#4d6f99;font-size:1.25rem;min-height:114px;background:#f2f7ff}
+.my-medicines-status{padding:25px 0;font-size:1.25rem;line-height:1.9;color:#526c8b}
+.my-medicines-guest{background:#edf4ff;border-color:#dfe9f8}
+.my-medicines-intro{display:flex;gap:24px;align-items:flex-start;max-width:840px}
+.my-medicines-intro>div:last-child{min-width:0}
+.my-medicines-intro p{font-size:1.375rem;line-height:1.9;color:#49627f;margin-top:17px;max-width:700px}
+.my-medicines-symbol{position:relative;display:grid;place-items:center;background:#fff;color:#2f7ade;flex-shrink:0;width:80px;height:80px;border-radius:25px;transform:rotate(-6deg);margin-top:6px}
+.my-medicines-symbol>span{display:grid;place-items:center;position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;border:3px solid #edf4ff;border-radius:11px;color:#fff;background:#538f81;transform:rotate(6deg)}
+.my-medicines-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:27px 0;padding:23px 0;border-top:1px solid #d5e3f4;border-bottom:1px solid #d5e3f4}
+.my-medicines-steps li{display:flex;align-items:flex-start;gap:10px;font-size:1.125rem;line-height:1.8;color:#43658e}
+.my-medicines-steps b{display:grid;place-items:center;flex-shrink:0;width:29px;height:29px;margin-top:3px;background:#fff;border-radius:9px;color:#2b67b0;font-size:1rem;line-height:1}
+.my-medicines-guest>.button{margin-top:1px}
+.my-medicines .my-medicines-note{font-size:1rem;color:#526b89;line-height:1.8;margin-top:16px}
+.my-medicines-guest.is-compact>.button{margin-top:23px}
+.my-medicines-empty{text-align:center;padding:32px 15px 8px}
+.my-medicines-empty-icon{display:grid;place-items:center;width:71px;height:71px;margin:0 auto 20px;background:#edf4ff;color:#3d7fcf;border-radius:23px}
+.my-medicines-empty h3{font-size:1.5rem}
+.my-medicines-empty>p{font-size:1.25rem;line-height:1.9;margin-top:15px;color:#526b88}
+.my-medicines-empty>.button{margin-top:25px}
+.my-medicine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+.my-medicine-card{display:grid;grid-template-columns:53px minmax(0,1fr);gap:0 17px;padding:25px;background:#f8faff;border:1px solid #dfe8f3;border-radius:20px;min-width:0;align-content:start}
+.my-medicine-card.is-first{background:#fff;border-color:#b9d2f2}
+.my-medicine-card-status{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:1rem;line-height:1.7;font-weight:600;color:#2a67af;margin-bottom:19px}
+.my-medicine-card-status.is-learned{color:#3a725e}
+.my-medicine-card-icon{display:grid;place-items:center;width:53px;height:53px;border-radius:17px;background:#e5efff;color:#3674c1}
+.my-medicine-card-copy{min-width:0}
+.my-medicine-card-copy h3{color:#2c496d}
+.my-medicine-card-copy>p{font-size:1.0625rem;line-height:1.8;color:#596f89;margin-top:10px}
+.my-medicine-card-copy .my-medicine-ingredient{display:flex;flex-direction:column;gap:2px;font-size:1.125rem;color:#405d80;margin-top:16px;white-space:pre-line;overflow-wrap:anywhere}
+.my-medicine-ingredient>span{font-size:1rem;color:#617792}
+.my-medicine-learn{grid-column:1/-1;margin-top:24px;align-self:end}
+.my-medicine-remove{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:8px;padding:12px;font-size:1rem;color:#58718f;border-radius:11px}
+.my-medicine-remove:hover{background:#edf2f9}
+.my-medicines-privacy{display:flex;align-items:flex-start;gap:10px;font-size:1rem;line-height:1.85;color:#58718f;margin-top:22px}
+.my-medicines-privacy svg{margin-top:4px}
+.my-medicines-error{padding:18px 20px;border:1px solid #eac2b6;background:#fff3ee;color:#8c4132;font-size:1.125rem;line-height:1.85;border-radius:14px;margin-top:20px}
+.my-medicines-error>button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;font-size:1.0625rem;padding:12px 15px;background:#fff;border:1px solid #ddc2b9;border-radius:11px;margin-top:15px;color:#7d493a}
+.my-medicine-remove-confirm{grid-column:1/-1;border-top:1px solid #dce5f0;padding-top:20px;margin-top:22px}
+.my-medicine-remove-confirm h4{font-size:1.25rem;line-height:1.7;color:#3c5575;margin:0}
+.my-medicine-remove-confirm>p{font-size:1.0625rem;line-height:1.85;color:#5c708b;margin-top:11px}
+.my-medicine-remove-confirm>div{display:flex;gap:10px;margin-top:17px}
+.my-medicine-remove-confirm .button{flex:1;min-width:0;font-size:1rem;padding:13px 10px}
+.my-medicine-remove-yes{background:#f8e8e2;color:#8b4434}
+.my-medicine-remove-confirm>.my-medicines-error{color:#8c4132}
+.medicine-register{padding:23px;background:#edf5ff;border:1px solid #dce9f9;border-radius:17px;margin:25px 0}
+.medicine-register .button{width:100%}
+.medicine-register-status{display:flex;align-items:flex-start;gap:10px;font-size:1.25rem;line-height:1.75;color:#2b6853;margin:0 0 18px}
+.medicine-register-status svg{margin-top:5px}
+.medicine-register .medicine-register-privacy{font-size:1.0625rem;line-height:1.85;color:#506c8c;margin-top:17px}
+@media(max-width:1200px){.my-medicine-grid{grid-template-columns:1fr}.my-medicines-steps{grid-template-columns:1fr;gap:15px}.my-medicines-intro{gap:20px}.my-medicines-symbol{width:66px;height:66px;border-radius:21px}}
+@media(max-width:760px){.my-medicines{padding:27px 24px;border-radius:23px}.my-medicines h2{font-size:1.75rem}.my-medicines-intro p{font-size:1.375rem}.my-medicines-heading{align-items:flex-start;flex-wrap:wrap}.my-medicines-add{margin-left:auto}.my-medicines-description{font-size:1.25rem}.my-medicine-card{padding:24px}.my-medicines-empty{padding-left:0;padding-right:0}}
+@media(max-width:480px){.my-medicines{padding:25px 20px;margin-bottom:25px;border-radius:21px}.my-medicines h2{font-size:1.625rem}.my-medicines-intro{flex-direction:column;gap:21px}.my-medicines-intro p{font-size:1.375rem;line-height:1.85}.my-medicines-symbol{width:62px;height:62px;border-radius:20px}.my-medicines-eyebrow{font-size:.9375rem}.my-medicines-steps{margin:23px 0;padding:21px 0}.my-medicines-steps li{font-size:1.125rem}.my-medicines-guest>.button{width:100%;font-size:1.0625rem;padding:14px 13px}.my-medicines-empty>.button{width:100%;padding:14px}.my-medicine-card{grid-template-columns:1fr;padding:21px 17px}.my-medicine-card-icon{margin-bottom:17px;width:49px;height:49px;border-radius:16px}.my-medicine-card-copy h3{font-size:1.375rem}.my-medicine-remove-confirm>div{flex-direction:column}.my-medicine-remove-confirm .button{font-size:1.0625rem}.my-medicines-empty>p{font-size:1.25rem}.my-medicines-add{min-height:56px;font-size:1rem}.medicine-register{padding:20px 16px}.medicine-register .button{padding:14px 12px;font-size:1.0625rem}.my-medicines-error{padding:17px}.my-medicines-privacy{font-size:1rem}}
+.personal-learning-context{padding:22px 26px;margin-bottom:24px;border-radius:20px;background:#eaf3ff;color:#315b8d;display:flex;flex-direction:column;gap:8px;font-size:1.125rem;line-height:1.8;overflow-wrap:anywhere}
+.personal-learning-context strong{font-size:1.375rem;color:#263f5f}
+.personal-fallback{background:white;border:1px solid #e2eaf3;border-radius:26px;padding:36px;display:flex;align-items:flex-start;flex-direction:column;gap:24px;overflow-wrap:anywhere}
+.personal-fallback h1{font-size:2rem;line-height:1.5}.personal-fallback p{font-size:1.375rem;line-height:1.9;color:#49617e}
+.personal-saved{padding:22px;border-radius:16px;background:#e9f7ef;color:#296449;font-size:1.25rem;line-height:1.8}
+@media(max-width:480px){.personal-fallback{padding:25px 20px}.personal-fallback h1{font-size:1.6rem}.personal-fallback .button{width:100%;padding:15px;font-size:1.125rem}.personal-learning-context{padding:20px}}
+
+/* Account-specific learning uses the same readable type scale as the lesson. */
+.my-medicines{color:#24364b}
+.my-medicines h2,.my-medicines h3,.my-medicine-card-copy h3,.personal-fallback h1{color:#24364b}
+.my-medicines-intro p,.my-medicines-description,.my-medicines-empty>p,.my-medicines-status,.my-medicine-card-copy .my-medicine-ingredient,.my-medicine-remove-confirm>p,.personal-fallback p,.personal-saved,.medicine-register-status{font-size:var(--reading-size,1.375rem);line-height:1.85;color:#24364b}
+.my-medicines-eyebrow,.my-medicines .my-medicines-note,.my-medicine-card-copy>p,.my-medicine-card-status,.my-medicine-ingredient>span,.my-medicine-remove,.my-medicines-privacy,.medicine-register .medicine-register-privacy,.personal-learning-context,.my-medicines-error,.my-medicines-error>button{font-size:var(--label-size,1.125rem);line-height:1.8;color:#43556b}
+.my-medicines-steps{grid-template-columns:1fr;gap:18px}.my-medicines-steps li{font-size:var(--reading-size,1.375rem);line-height:1.8;color:#24364b}.my-medicines-steps b{font-size:var(--label-size,1.125rem);min-width:32px;min-height:32px;color:#28548a}
+.my-medicines .button,.my-medicines-guest>.button,.my-medicine-remove-confirm .button,.medicine-register .button,.personal-fallback .button{font-size:1.25rem;line-height:1.65;min-height:3.75rem;padding:14px 20px;gap:12px}
+.my-medicines .button.primary,.medicine-register .button.primary{background:#1763c5;color:#fff}.my-medicines .button.primary:disabled,.medicine-register .button.primary:disabled{background:#e6ecf4;color:#52637a}
+.my-medicine-grid{grid-template-columns:1fr;gap:20px}
+.my-medicine-card-copy h3{font-size:1.5rem;line-height:1.65}.my-medicine-card-status{color:#28548a}.my-medicine-card-status.is-learned{color:#285b46}
+.my-medicines-add,.my-medicine-remove,.my-medicines-error>button{font-size:var(--label-size,1.125rem);min-height:3.5rem;min-width:3.5rem;padding:12px 16px;gap:12px}
+.my-medicine-remove-confirm>div{gap:12px;flex-wrap:wrap}.my-medicine-remove-confirm h4{font-size:1.375rem;line-height:1.7}
+.my-medicines-error,.my-medicine-remove-confirm>.my-medicines-error{color:#783326}.my-medicine-remove-yes{color:#783326}
+.personal-learning-context strong{font-size:var(--reading-size,1.375rem);line-height:1.8;color:#24364b}
+.personal-fallback{gap:24px;max-width:720px;margin-inline:auto}.personal-fallback h1{font-size:1.875rem;line-height:1.65}
+.my-medicines details{margin-top:22px;border-top:1px solid #bdcfe4;padding-top:14px}
+.my-medicines summary{cursor:pointer;min-height:3.5rem;font-size:var(--label-size,1.125rem);line-height:1.8;color:#28548a;padding:14px 0}
+.my-medicines details>div{margin-top:12px}
+.my-medicines-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.medicine-management-toggle,.other-medicines-toggle{display:flex;align-items:center;justify-content:center;gap:12px;min-height:3.75rem;min-width:3.5rem;padding:14px 18px;border:1.5px solid #9eb5d1;border-radius:13px;background:#fff;color:#294f80;font-size:1.25rem;line-height:1.65}
+.medicine-management-toggle[aria-pressed=true],.other-medicines-toggle[aria-expanded=true]{background:#e1edfc;border-color:#7196c7;color:#194c8e}
+.other-medicines-toggle{width:100%;margin-top:24px;justify-content:space-between;text-align:left}
+.other-medicines-list{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}
+.other-medicines-list[hidden]{display:none}
+@media(max-width:480px){
+  .my-medicines{padding:25px 18px}.my-medicines h2{font-size:1.75rem;line-height:1.6}.my-medicines h3{font-size:1.5rem}
+  .my-medicines-intro p,.my-medicines-description,.my-medicines-empty>p,.my-medicines-steps li{font-size:var(--reading-size,1.375rem)}
+  .my-medicines-eyebrow,.my-medicines .my-medicines-note,.my-medicines-privacy,.my-medicines-add,.my-medicine-remove{font-size:var(--label-size,1.125rem)}
+  .my-medicines .button,.my-medicines-guest>.button,.my-medicine-remove-confirm .button,.medicine-register .button{font-size:1.25rem;min-height:3.75rem;padding:14px 15px}
+  .my-medicine-card-copy h3{font-size:1.5rem}.my-medicine-card-copy>p{font-size:var(--label-size,1.125rem)}
+  .my-medicine-card-copy .my-medicine-ingredient{font-size:var(--reading-size,1.375rem)}
+  .medicine-register .medicine-register-privacy{font-size:var(--label-size,1.125rem)}
+  .personal-fallback h1{font-size:1.75rem}.personal-fallback .button{font-size:1.25rem}
+  .my-medicines-tools{align-items:stretch}.my-medicines-tools>a,.my-medicines-tools>button{flex:1;min-width:100px;justify-content:center;margin:0}
+  .medicine-management-toggle,.other-medicines-toggle{font-size:var(--label-size,1.125rem);line-height:1.75;padding:14px}
+}

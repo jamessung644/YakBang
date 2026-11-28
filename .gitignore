@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+!.env.example
+artifacts/
+!supabase/
+!supabase/migrations/
+!supabase/migrations/*.sql
+!tests/medication-plan-rls.sql

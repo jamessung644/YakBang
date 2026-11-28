@@ -1,0 +1,20 @@
+{
+  "scope": "Isolated UI fixtures; no actual Google account, medicine registration, health records, or database writes.",
+  "checks": [
+    "guest hero 1440px",
+    "guest hero 768px",
+    "guest hero 390px",
+    "guest hero 320px",
+    "Explicit registration only; failed save is never shown as saved",
+    "Unlearned registered medicines first; learned card links to relearning",
+    "registered hero 1440px",
+    "registered hero 768px",
+    "registered hero 390px",
+    "registered hero 320px",
+    "registered hero 320px enlarged text",
+    "Inline remove confirmation and cancellation",
+    "Failed list load is an error, not an empty medicine list"
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-07T03:28:40.537Z",
+  "scope": "One read-only approved-service probe with existing server key; no secret, request URL, or product data recorded.",
+  "service": "MdcinGrnIdntfcInfoService03",
+  "operation": "getMdcinGrnIdntfcInfoList03",
+  "keyPresent": true,
+  "httpStatus": 403,
+  "resultCode": null,
+  "topKeys": [
+    "OpenAPI_ServiceResponse"
+  ],
+  "bodyKeys": [],
+  "itemKeys": []
+}

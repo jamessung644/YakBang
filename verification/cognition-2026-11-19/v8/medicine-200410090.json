@@ -1,0 +1,40 @@
+{
+  "id": "medicine-200410090",
+  "status": 200,
+  "model": "gemini-3.8-flash",
+  "generatedAt": "2026-11-19T04:59:00.109Z",
+  "route": "public product snapshot, personal quiz service",
+  "cards": [
+    "식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.",
+    "식약처의 보관 안내: 기밀용기, 실온보관"
+  ],
+  "questions": [
+    {
+      "prompt": "가족에게 약 봉투의 '아토르바스타틴칼슘삼수화물'을 보여줄 때, 이 이름은 무엇일까요?",
+      "options": [
+        "약에 들어 있는 성분 이름",
+        "약을 판매할 때 쓰는 제품 이름"
+      ],
+      "answerIndex": 0,
+      "explanation": "‘아토르바스타틴칼슘삼수화물’은 식약처에 등록된 이 약의 성분 이름입니다.",
+      "misconception": "이 약에 적힌 ‘아토르바스타틴칼슘삼수화물’은 제품 이름이 아니라 성분 이름입니다.",
+      "evidenceCardIndex": 0,
+      "evidenceQuote": "이 약의 성분 이름을 알아봐요\n식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.\n성분 표기를 줄이거나 바꾸지 않았어요.",
+      "id": "quiz-45aa6e2f-807c-4475-899d-5a1bbfbf0313-q1"
+    },
+    {
+      "prompt": "약이 담긴 기밀용기를 확인한 뒤 둘 자리를 고를 때, 추가로 무엇을 확인해야 할까요?",
+      "options": [
+        "약을 두는 곳의 온도",
+        "약을 담는 용기"
+      ],
+      "answerIndex": 0,
+      "explanation": "식약처 보관 안내에는 기밀용기와 함께 실온보관 조건이 있어 약을 두는 곳의 온도를 확인해야 합니다.",
+      "misconception": "용기 조건을 확인한 뒤에는 실온보관 안내에 따라 약을 두는 곳의 온도를 확인해야 합니다.",
+      "evidenceCardIndex": 1,
+      "evidenceQuote": "어디에 보관하면 될까요?\n식약처의 보관 안내: 기밀용기, 실온보관\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-45aa6e2f-807c-4475-899d-5a1bbfbf0313-q2"
+    }
+  ],
+  "elapsedSeconds": 8.4
+}

@@ -1,0 +1,40 @@
+{
+  "id": "medicine-200410090",
+  "status": 200,
+  "model": "gemini-3.8-flash",
+  "generatedAt": "2026-11-19T04:55:58.831Z",
+  "route": "public product snapshot, personal quiz service",
+  "cards": [
+    "식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.",
+    "식약처의 보관 안내: 기밀용기, 실온보관"
+  ],
+  "questions": [
+    {
+      "prompt": "가족에게 약에 적힌 ‘아토르바스타틴칼슘삼수화물’을 보여 줄 때, 이 이름은 무엇을 뜻할까요?",
+      "options": [
+        "약에 들어 있는 성분 이름",
+        "약을 판매할 때 쓰는 제품 이름"
+      ],
+      "answerIndex": 0,
+      "explanation": "‘아토르바스타틴칼슘삼수화물’은 식약처에 등록된 이 약의 성분 이름입니다.",
+      "misconception": "이 약에 적힌 ‘아토르바스타틴칼슘삼수화물’은 제품 이름이 아니라 성분 이름입니다.",
+      "evidenceCardIndex": 0,
+      "evidenceQuote": "이 약의 성분 이름을 알아봐요\n식약처에 등록된 이 약의 성분명은 “아토르바스타틴칼슘삼수화물”입니다.\n성분 표기를 줄이거나 바꾸지 않았어요.",
+      "id": "quiz-611b09bb-ad7d-4ea4-8d75-2e758affa72f-q1"
+    },
+    {
+      "prompt": "약의 보관 안내에 적힌 ‘기밀용기’라는 말은 무엇에 관한 조건일까요?",
+      "options": [
+        "약을 담는 용기",
+        "약을 두는 곳의 온도"
+      ],
+      "answerIndex": 0,
+      "explanation": "‘기밀용기’는 약을 어떤 그릇이나 용기에 담아 보관해야 하는지 알려 주는 조건입니다.",
+      "misconception": "식약처 보관 안내에서 ‘기밀용기’는 온도가 아니라 약을 담는 용기 조건을 뜻합니다.",
+      "evidenceCardIndex": 1,
+      "evidenceQuote": "어디에 보관하면 될까요?\n식약처의 보관 안내: 기밀용기, 실온보관\n식약처 공식 설명의 원문이에요.",
+      "id": "quiz-611b09bb-ad7d-4ea4-8d75-2e758affa72f-q2"
+    }
+  ],
+  "elapsedSeconds": 10.2
+}

@@ -1,0 +1,36 @@
+{
+  "realPatientData": false,
+  "itemSeq": "202106092",
+  "retrievedAt": "2026-11-19T04:58:09.998Z",
+  "material": {
+    "lesson": {
+      "id": "medicine-202106092",
+      "category": "기본부터",
+      "title": "내 약과 조금 더 친해지기",
+      "subtitle": "타이레놀정500밀리그람(아세트아미노펜)",
+      "minutes": 3,
+      "icon": "pill",
+      "color": "blue",
+      "intro": "타이레놀정500밀리그람(아세트아미노펜)의 공식 설명을 읽고 이해한 내용을 확인해요. 복용량을 정하는 학습은 아니에요.",
+      "cards": [
+        {
+          "title": "이 약은 어떤 약일까요?",
+          "body": "이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다",
+          "takeaway": "식약처 공식 설명의 원문이에요."
+        },
+        {
+          "title": "어디에 보관하면 될까요?",
+          "body": "실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오.",
+          "takeaway": "식약처 공식 설명의 원문이에요."
+        }
+      ],
+      "sources": [
+        {
+          "label": "식품의약품안전처 · 타이레놀정500밀리그람(아세트아미노펜)",
+          "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092"
+        }
+      ]
+    },
+    "status": "ready"
+  }
+}

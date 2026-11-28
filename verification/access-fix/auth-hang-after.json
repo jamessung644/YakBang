@@ -1,0 +1,19 @@
+{
+  "scope": "Isolated fake expired session; no real user, auth server or database requests",
+  "cases": [
+    {
+      "scenario": "config-never-responds",
+      "simulatedElapsedMs": 14000,
+      "refreshRequests": 0,
+      "body": "내 약을 확인하려면 로그인해 주세요.\n\nGoogle로 계속\n\n로그인 확인이 지연되고 있어요. 다시 연결해 주세요.",
+      "stuck": false
+    },
+    {
+      "scenario": "refresh-never-responds",
+      "simulatedElapsedMs": 14000,
+      "refreshRequests": 1,
+      "body": "내 약을 확인하려면 로그인해 주세요.\n\nGoogle로 계속\n\n로그인 확인이 지연되고 있어요. 다시 연결해 주세요.",
+      "stuck": false
+    }
+  ]
+}

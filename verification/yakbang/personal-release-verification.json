@@ -1,0 +1,31 @@
+{
+  "checkedOn": "2026-11-06",
+  "scope": "Local implementation verification; not clinical validation",
+  "testsPassed": 82,
+  "buildPassed": true,
+  "liveData": ["MFDS Tylenol product facts and Gemini generation/review", "MFDS Lipitor ingredient/storage and Gemini generation/review"],
+  "rls": {
+    "method": "Transaction with two synthetic users and medicine records, followed by rollback",
+    "ownReadInsertLearnedUpdateDelete": "passed",
+    "otherUserAccess": "blocked",
+    "forgedOwnerInsert": "blocked",
+    "productAndOwnerUpdate": "blocked",
+    "anonymousAccess": "blocked",
+    "temporaryUsersRemaining": 0,
+    "temporaryMedicineRecordsRemaining": 0
+  },
+  "browser": {
+    "actualLoggedInEmptyListAndNewHome": "observed",
+    "registeredLearningFlow": "isolated UI replay; see ui-only-personal-lesson-verification.json",
+    "responsiveScreens": [1440, 768, 390, 320],
+    "realUserMedicineRecordsChanged": false
+  },
+  "http": {"anonymousPersonalApi":401,"publicQuizWithPersonalMedicineId":404,"checkedServers":[4317,4318]},
+  "advisor": {
+    "newTableWarnings": [],
+    "existingUnrelatedPasswordAuthWarning": "leaked_password_protection_disabled",
+    "reference": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+    "change": "none; the app uses Google OAuth"
+  },
+  "deployment": "local only"
+}

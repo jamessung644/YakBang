@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-11-06T07:53:57.219Z",
+  "itemSeq": "202106092",
+  "realPatientData": false,
+  "scope": "Live MFDS official short patient leaflet → Gemini generation → separate Gemini review. Direct service verification, not authenticated user-flow verification.",
+  "material": {
+    "lesson": {
+      "id": "medicine-202106092",
+      "category": "기본부터",
+      "title": "내 약과 조금 더 친해지기",
+      "subtitle": "타이레놀정500밀리그람(아세트아미노펜)",
+      "minutes": 3,
+      "icon": "pill",
+      "color": "blue",
+      "intro": "타이레놀정500밀리그람(아세트아미노펜)의 공식 설명을 읽고 이해한 내용을 확인해요. 복용량을 정하는 학습은 아니에요.",
+      "cards": [
+        {
+          "title": "이 약은 어떤 약일까요?",
+          "body": "이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다",
+          "takeaway": "식약처 공식 설명의 원문이에요."
+        },
+        {
+          "title": "어디에 보관하면 될까요?",
+          "body": "실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오.",
+          "takeaway": "식약처 공식 설명의 원문이에요."
+        }
+      ],
+      "sources": [
+        {
+          "label": "식품의약품안전처 · 타이레놀정500밀리그람(아세트아미노펜)",
+          "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092"
+        }
+      ]
+    },
+    "status": "ready"
+  },
+  "quiz": {
+    "id": "quiz-e1e8442d-963a-4a00-b945-11c10a25be88",
+    "lessonId": "medicine-202106092",
+    "generatedAt": "2026-11-06T07:54:12.485Z",
+    "model": "gemini-3.8-flash",
+    "sourceDigest": "e1cdf9dc59f59a35dd5103431e0a82849b61a8302acfc2349aa8d15f2d3e6c49",
+    "questions": [
+      {
+        "prompt": "이 약은 감기로 인한 발열 및 통증, 두통, 치통에 사용해요. 맞을까요?",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answerIndex": 0,
+        "explanation": "이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통, 치통, 관절통, 류마티양 통증에 사용하는 약이에요.",
+        "misconception": "이 약은 감기로 인한 발열 및 통증, 두통, 치통 등에 사용하는 약이 맞아요.",
+        "evidenceCardIndex": 0,
+        "evidenceQuote": "이 약은 어떤 약일까요?\n이 약은 감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증), 치통, 관절통, 류마티양 동통(통증)에 사용합니다\n식약처 공식 설명의 원문이에요.",
+        "id": "quiz-e1e8442d-963a-4a00-b945-11c10a25be88-q1"
+      },
+      {
+        "prompt": "이 약은 실온에서 보관할 필요가 없어요. 맞을까요?",
+        "options": [
+          "맞아요",
+          "아니에요"
+        ],
+        "answerIndex": 1,
+        "explanation": "공식 설명에 따르면 이 약은 실온에서 보관해야 해요.",
+        "misconception": "이 약은 실온에서 보관해야 하므로 실온에서 보관할 필요가 없다는 설명은 잘못되었어요.",
+        "evidenceCardIndex": 1,
+        "evidenceQuote": "어디에 보관하면 될까요?\n실온에서 보관하십시오.\n\n어린이의 손이 닿지 않는 곳에 보관하십시오.\n식약처 공식 설명의 원문이에요.",
+        "id": "quiz-e1e8442d-963a-4a00-b945-11c10a25be88-q2"
+      }
+    ]
+  },
+  "providerCalls": [
+    {
+      "kind": "generation",
+      "status": 200
+    },
+    {
+      "kind": "review",
+      "status": 200
+    }
+  ],
+  "status": "passed",
+  "manualSourceReview": {
+    "checkedAt": "2026-11-06T07:55:12.541700+00:00",
+    "reviewedQuestions": 2,
+    "sourceGrounded": true,
+    "newMedicalEntities": false,
+    "balancedAnswerMeanings": true,
+    "doubleNegativePrompts": false,
+    "scope": "Manually compared this generated sample with its displayed official source cards; this is not clinical validation or evidence of improved learning outcomes."
+  }
+}

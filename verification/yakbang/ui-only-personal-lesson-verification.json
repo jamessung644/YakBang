@@ -1,0 +1,21 @@
+{
+  "scope": "UI-only replay of the saved live MFDS/Gemini public-data artifact. Fake session and intercepted application APIs; no real login, registration, learned record, or database write.",
+  "fixture": "verification/yakbang/personal-learning-live.json",
+  "checks": [
+    "Registered medicine → two exact reading cards → incorrect answer → explanation → retry → complete → one learned POST → completed home card",
+    "Two mock medicines: one primary card, disclosure, management-only deletion, cancel focus restoration, one intercepted removal, hidden deletion after management",
+    "Native secondary-search disclosure switches food/ingredient/medicine modes, closes, and returns keyboard focus to its summary",
+    "Insufficient official material shows a fallback and does not request a quiz",
+    "Unregistered product ID never requests material or quiz",
+    "Cross-tab real UI logout during pending material aborts old content; delayed response never renders or triggers quiz"
+  ],
+  "errors": [],
+  "counts": {
+    "material": 3,
+    "quiz": 1,
+    "learned": 1,
+    "removed": 1
+  },
+  "passed": true,
+  "checkedAt": "2026-11-06T08:10:47.752Z"
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "UI-only test fixtures for signed-in paths. This does not verify real Google OAuth or real data-provider responses.",
+  "loginActualConfig": true,
+  "checks": [
+    "logged-out 1440px",
+    "logged-out 768px",
+    "logged-out 390px",
+    "logged-out 320px",
+    "medicine detail 1440px",
+    "medicine detail 768px",
+    "medicine detail 390px",
+    "medicine detail 320px",
+    "medicine evidence 320px",
+    "food detail 320px",
+    "photo candidate correction 320px",
+    "photo 320px enlarged text",
+    "Signed-out state clears medicine/photo screens"
+  ],
+  "errors": [],
+  "passed": true
+}

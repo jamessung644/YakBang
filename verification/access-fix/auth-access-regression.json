@@ -1,0 +1,11 @@
+{
+  "scope": "Isolated fake auth and intercepted APIs. No real account/database writes.",
+  "checks": [
+    "config-stall: bounded error, stored session preserved, repeated retry clicks recover to interaction form",
+    "refresh-stall: bounded error, stored session preserved, repeated retry clicks recover to interaction form",
+    "api-stall: busy state clears after deadline, session retained, same form can retry",
+    "old-session-401: stale request rejection does not clear a later stored login"
+  ],
+  "errors": [],
+  "passed": true
+}

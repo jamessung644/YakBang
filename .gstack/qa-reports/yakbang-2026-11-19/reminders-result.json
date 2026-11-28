@@ -1,0 +1,12 @@
+{
+  "scope": "Isolated React ReminderMonitor with mocked native/Notification ports. It verifies lifecycle and visible state, not real iOS/Android delivery.",
+  "checks": [
+    "Initial unknown authentication/loading does not cancel existing OS alarms.",
+    "Loading or failed medicine reads preserve alarms instead of reconciling an empty list.",
+    "Known account switch cancels old alarms; explicit logout cancels and removes session deduplication.",
+    "Current-minute foreground alarm shows once with generic text, no automatic permission request or drug data.",
+    "Returning after a missed time does not replay old alarms."
+  ],
+  "errors": [],
+  "passed": true
+}

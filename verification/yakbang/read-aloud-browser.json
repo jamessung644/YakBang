@@ -1,0 +1,15 @@
+{
+  "scope": "Isolated ReadAloud UI with mocked speech engine/voices. No real audio or external speech service. This does not prove Korean voice availability, pronunciation or older-adult usability.",
+  "checks": [
+    "Empty initial voice list hides control without autoplay; visible source text remains.",
+    "Remote Korean and local English voices do not enable reading.",
+    "Late local Korean voice enables explicit play, pause, resume and stop.",
+    "Changing card text stops the old utterance.",
+    "Android pause-ending behavior labels the full restart accurately.",
+    "Unmount cancels its active speech.",
+    "An unavailable speech API hides controls and leaves the source text readable.",
+    "Personal takeaway is labeled source information; correct yes and correct no answers both receive unambiguous feedback plus the source-grounded explanation."
+  ],
+  "errors": [],
+  "status": "passed"
+}

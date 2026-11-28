@@ -1,0 +1,9 @@
+{
+  "scope": "Fictional account, saved public MFDS material and local practice questions. API responses intercepted.",
+  "checks": [
+    "Home → registered medicine → read → answer → correction → retry → next source → answer → complete → one save → revisit"
+  ],
+  "errors": [],
+  "learned": 1,
+  "passed": true
+}
