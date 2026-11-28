@@ -1,12 +1,12 @@
 # Vercel 배포
 
-확인일: 2026-11-28. 아래 구조는 로컬에서 Vercel 출력 형식을 흉내 낸 서버로만 확인했다. **실제 Vercel 배포는 아직 하지 않았다.**
+확인일: 2026-11-28. Vercel 프로젝트 `yakbang`에 프로덕션 배포했다: https://yakbang-hazel.vercel.app (`yakbang.vercel.app`은 다른 사용자의 주소다). 홈·`/auth/callback`·`/api/config`·로그인 필요 응답(401)·없는 API(404)·공통 AI 문제 생성을 배포 주소에서 확인했다. Google 로그인 후 기능은 배포 주소에서 확인하지 않았다. GitHub `main` 푸시는 Vercel Git 연동으로 자동 배포된다. Vercel은 Node.js 22 함수 런타임을 거부하므로 24를 쓴다.
 
 ## 구조
 
 - `npm run build:vercel` = `npm run build` 후 `scripts/build-vercel.mjs` 실행. Vercel Build Output API(v3) 형식으로 `.vercel/output`을 만든다.
   - `static/`: Vite 빌드 결과(`dist/`).
-  - `functions/api.func/`: 모든 `/api/*` 요청을 처리하는 Node.js 22 함수 하나. `server/vercel-entry.ts`를 esbuild로 한 파일(`index.mjs`)에 묶는다. 최대 실행 시간 150초.
+  - `functions/api.func/`: 모든 `/api/*` 요청을 처리하는 Node.js 24 함수 하나. `server/vercel-entry.ts`를 esbuild로 한 파일(`index.mjs`)에 묶는다. 최대 실행 시간 150초.
   - `config.json`: `/api/*` → 함수, 정적 파일, 그 밖의 경로(`/auth/callback` 포함) → `index.html`.
 - 함수와 Vite 개발 서버는 같은 미들웨어(`createQuizMiddleware`, `createYakbangMiddleware`)를 쓴다. 공용 진입점은 `server/api-handler.ts`다. 요청 본문 크기 제한을 그대로 지키도록 Vercel 본문 자동 파싱(`shouldAddHelpers`)은 껐다.
 - `vercel.json`은 프레임워크 자동 감지를 끄고 `npm ci` → `npm run build:vercel`을 실행하게 한다.

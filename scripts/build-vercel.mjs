@@ -19,7 +19,7 @@ await build({
   outfile: `${fn}/index.mjs`,
   bundle: true,
   platform: 'node',
-  target: 'node22',
+  target: 'node24',
   format: 'esm',
   // Some bundled CommonJS dependencies call require() for Node built-ins.
   banner: { js: "import { createRequire as __yakbangRequire } from 'node:module'; const require = __yakbangRequire(import.meta.url);" },
@@ -28,7 +28,7 @@ await build({
 });
 
 await writeFile(`${fn}/.vc-config.json`, JSON.stringify({
-  runtime: 'nodejs22.x',
+  runtime: 'nodejs24.x',
   handler: 'index.mjs',
   launcherType: 'Nodejs',
   // Keep the raw request stream: the API reads and size-limits bodies itself.
