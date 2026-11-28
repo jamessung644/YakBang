@@ -26,7 +26,7 @@ npm run dev
 
 주소: http://127.0.0.1:4317
 
-빌드된 화면은 `npm run build` 후 `npm run preview`로 실행한다. 주소는 http://127.0.0.1:4318 이다. 개발 및 preview 서버 모두 교육·검색·사진 API를 제공한다. `dist`만 정적 호스팅하면 서버 기능은 작동하지 않는다. 외부 배포는 하지 않았다.
+빌드된 화면은 `npm run build` 후 `npm run preview`로 실행한다. 주소는 http://127.0.0.1:4318 이다. 개발 및 preview 서버 모두 교육·검색·사진 API를 제공한다. `dist`만 정적 호스팅하면 서버 기능은 작동하지 않는다. Vercel에는 `npm run build:vercel`로 API를 서버리스 함수로 묶어 올릴 수 있다. 설정과 제약은 [Vercel 배포](docs/VERCEL.md)에 정리했다. 실제 Vercel 배포는 아직 하지 않았다.
 
 ## Google 로그인과 기존 자료 연결
 

@@ -8,3 +8,4 @@ artifacts/
 !supabase/migrations/
 !supabase/migrations/*.sql
 !tests/medication-plan-rls.sql
+.vercel/
