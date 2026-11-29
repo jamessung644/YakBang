@@ -29,15 +29,9 @@ export function personalFrame(card: Lesson['cards'][number]): Frame | null {
     }
   }
   if (title === '어디에 보관하면 될까요?') {
-    if (body.includes('기밀용기') && body.includes('실온')) {
-      return { choices: ['약을 두는 곳의 온도', '약을 담는 용기'], focus: '약이 담긴 용기 조건을 이미 확인한 상황을 먼저 제시하세요. 집에서 약을 둘 자리를 정할 때 남은 확인 항목 하나를 묻습니다. 질문에서 실온이나 온도를 말해 정답을 미리 주지 마세요. 기밀용기의 말뜻을 묻거나 다른 용기로 옮기라고 하지 마세요.' };
-    }
-    if (/어린이의?\s*손이\s*닿지\s*않/.test(body)) {
-      if (body.includes('실온')) return { choices: ['어린이 손이 닿는지', '보관 장소의 온도'], focus: '실온을 확인한 뒤 어린이가 오는 집에서 추가로 확인할 보관 조건 하나를 묻기.' };
-      if (body.includes('습기')) return { choices: ['어린이 손이 닿는지', '보관 장소에 습기가 차는지'], focus: '습기를 확인한 뒤 어린이가 오는 집에서 추가로 확인할 보관 조건 하나를 묻기.' };
-    }
-    if (/실온(?:에서|에|\s*보관)/.test(body)) {
-      return { choices: ['약을 두는 곳의 온도', '약을 보관할 수 있는 기간'], focus: '집에서 보관 장소를 고를 때 ‘실온’이라는 말이 알려 주는 정보의 의미를 묻기. 온도 숫자를 덧붙이지 않기.' };
+    // A real mix-up at home: medicine put in the refrigerator although the text says room temperature.
+    if (/실온/.test(body) && !/냉장|냉소|냉암소|2\s*[~∼～-]\s*8/.test(body)) {
+      return { choices: ['실온', '냉장고 안'], mention: '보관', focus: '집에서 약을 둘 곳을 정하는 상황에서 설명서가 보관하라고 한 곳이 어디인지 묻기. 질문에 ‘보관’을 넣고 실온·온도·냉장이라는 낱말과 온도 숫자는 쓰지 않기. 냉장고에 두면 생기는 일을 지어내지 않기.' };
     }
   }
   if (title === '무엇을 주의해서 읽을까요?' && /이 약에 알레르기가 있는 사람은 복용하지/.test(body)) {

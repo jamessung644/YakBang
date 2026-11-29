@@ -2,14 +2,14 @@ import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { lessons } from '../src/data/content';
 import { cardText, parseQuestionDrafts, QUIZ_QUESTION_COUNT, type QuestionDraft } from '../src/lib/quiz';
 import type { GeneratedQuiz, Lesson } from '../src/types';
-import { authorInstructions, fitsQuestionFormat, reviewInstructions } from './quiz-pedagogy';
+import { authorInstructions, formatProblem, reviewInstructions } from './quiz-pedagogy';
 import { openaiStrictSchema, type QuizProvider } from './quiz-provider';
 import { quizFrames, type Frame } from './quiz-frames';
 
 export const DEFAULT_QUIZ_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_OPENAI_QUIZ_MODEL = 'gpt-6.2-sol';
-const PROMPT_VERSION = '2026-11-29-v12';
-const REGENERATABLE_ERRORS = new Set(['AI_INVALID_OUTPUT', 'QUIZ_NOT_GROUNDED', 'QUIZ_REVIEW_FAILED']);
+const PROMPT_VERSION = '2026-11-29-v13';
+const MAX_ATTEMPTS = 3;
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 export class QuizServiceError extends Error {
@@ -121,15 +121,17 @@ export function verificationPassed(value: unknown): boolean {
   return true;
 }
 
-/** Keeps the reviewer's own words for the one retry; they are never sent to the browser. */
-class QuizReviewError extends QuizServiceError {
-  constructor(public readonly reasons: string) { super('QUIZ_REVIEW_FAILED', '학습 자료와 맞는지 재확인이 필요해요.'); }
-}
-function rejectedReasons(review: unknown): string {
-  if (!object(review) || !Array.isArray(review.questions)) return '';
-  return review.questions.filter(object)
-    .filter(row => Object.values(row).includes(false) && typeof row.reason === 'string')
-    .map(row => `문항 ${row.index}: ${(row.reason as string).slice(0, 300)}`).join('\n');
+/** Which questions the reviewer rejected, with its failed checks and own words. An unusable review rejects both. */
+function failedQuestions(review: unknown): Map<number, string> {
+  const failed = new Map<number, string>();
+  const rows = object(review) && Array.isArray(review.questions) ? review.questions.filter(object) : [];
+  for (const row of rows) {
+    const checks = Object.keys(row).filter(key => row[key] === false);
+    if (checks.length && (row.index === 0 || row.index === 1)) failed.set(row.index, `${checks.join('+')} ${typeof row.reason === 'string' ? row.reason.slice(0, 300) : ''}`);
+  }
+  // Not approved without a named failure, or a malformed review: trust neither question.
+  if (!failed.size) for (const index of [0, 1]) failed.set(index, 'unclear 검수 결과를 확인할 수 없습니다. 좁은 학습 목표를 다시 고르세요.');
+  return failed;
 }
 
 interface ServiceOptions {
@@ -223,54 +225,67 @@ export function createQuizService(options: ServiceOptions) {
     }
   }
 
-  async function generateAttempt(lesson: Lesson, digest: string, frames: Frame[], retry = ''): Promise<GeneratedQuiz> {
-    const material = sourceMaterial(lesson);
-    const retryHint = retry ? '이전 결과가 검사를 통과하지 못했습니다. ' + retry + '\n' : '';
-    const generated = await generateJson(
-      authorInstructions,
-      retryHint + '다음 카드로 두 문항의 질문과 피드백을 작성하세요.\n' + material
-        + '\n카드별 고정 보기. 각 choices의 첫째가 정답, 둘째가 비교할 보기입니다.\n' + JSON.stringify(frames),
-      generationSchema(lesson, provider),
-    );
-    const questions = attachChoices(generated, lesson, frames, provider);
-    if (!questions || !questions.every(question => fitsQuestionFormat(question, lesson))) {
-      const publicLesson = catalogue.has(lesson.id);
-      console.warn(`quiz format rejected: ${model} ${publicLesson ? lesson.id : 'personal'} ${questions ? questions.map(question => `${question.evidenceCardIndex}:${fitsQuestionFormat(question, lesson) ? 'ok' : 'format'}`).join(' ') : 'structure'}`
-        + (publicLesson ? ` ${JSON.stringify(generated).slice(0, 1500)}` : ''));
-      throw new QuizServiceError('QUIZ_NOT_GROUNDED', '학습 자료에 맞는 문제를 준비하지 못했어요.');
-    }
-    questions.sort((a, b) => a.evidenceCardIndex - b.evidenceCardIndex);
-    const review = await generateJson(
-      reviewInstructions,
-      '학습 자료\n' + material + '\n검수할 문항\n' + JSON.stringify(questions),
-      verificationSchema,
-    );
-    if (!verificationPassed(review)) {
-      // Public lessons only: personal lessons name a person's registered medicine.
-      const rows = object(review) && Array.isArray(review.questions) ? review.questions.filter(object) : [];
-      const failed = rows.map(row => `${row.index}:${Object.keys(row).filter(key => row[key] === false).join('+') || 'ok'}`).join(' ');
-      console.warn(`quiz review rejected: ${model} ${catalogue.has(lesson.id) ? lesson.id : 'personal'} ${failed}`
-        + (catalogue.has(lesson.id) ? ` ${JSON.stringify(questions.map((q, i) => ({ q: q.prompt, e: q.explanation, m: q.misconception, reason: rows[i]?.reason })))}` : ''));
-    }
-    if (!verificationPassed(review)) throw new QuizReviewError(rejectedReasons(review));
-    const id = `quiz-${randomUUID()}`;
-    return { id, lessonId: lesson.id, generatedAt: new Date(now()).toISOString(), model, sourceDigest: digest,
-      questions: questions.map((question, index) => ({ ...reorderOptions(question, randomInt(2) === 1), id: `${id}-q${index + 1}` })) };
-  }
-
+  /**
+   * Up to three attempts. A question that passed stays; only a failed one is written again,
+   * with the reason. Every delivered pair has passed the format check and the separate review.
+   */
   async function generate(lesson: Lesson, digest: string, frames: Frame[]): Promise<GeneratedQuiz> {
-    try {
-      return await generateAttempt(lesson, digest, frames);
-    } catch (error) {
-      if (!(error instanceof QuizServiceError) || !REGENERATABLE_ERRORS.has(error.code)) throw error;
-      // One fresh attempt only; it must pass the same grounding and AI checks.
-      // Provider/network failures are never retried automatically.
-      const hint = error.code === 'QUIZ_REVIEW_FAILED'
-        ? '두 카드에서 좁은 학습 목표를 다시 고르세요. 상황에 맞는 답이 하나뿐이고 오답도 안전한지, 피드백에 새 사실이 없는지 확인하세요. 보기는 바꿀 수 없으니 질문의 상황과 범위를 고치세요.'
-          + (error instanceof QuizReviewError && error.reasons ? `\n검수자가 지적한 점:\n${error.reasons}` : '')
-        : '카드 번호와 인용문을 확인하세요. 개인 약 질문은 80자 안에서 mention 낱말을 넣고, 투여·상호작용·이상반응 같은 말과 ‘적혀 있는 것’을 묻는 표현을 쓰지 마세요. 해설에는 ‘무조건’, ‘먹지 말라는 것은 아니다’ 같은 말 없이 설명서의 안내만 쓰세요. focus에 있는 약 이름, 음식·영양제 종류, 이미 확인한 보관 조건을 해당 질문에 직접 밝혀 주세요. 고정 보기가 답하는 내용은 질문으로 밝혀선 안 됩니다. 보기와 정답 번호는 출력하지 마세요.';
-      return generateAttempt(lesson, digest, frames, hint);
+    const material = sourceMaterial(lesson);
+    const isPublic = catalogue.has(lesson.id);
+    const kept = new Map<number, QuestionDraft>();
+    let problems: string[] = [];
+    let last: QuizServiceError = new QuizServiceError('QUIZ_NOT_GROUNDED', '학습 자료에 맞는 문제를 준비하지 못했어요.');
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      const hint = problems.length ? `이전 결과가 검사를 통과하지 못했습니다. 보기는 바꿀 수 없으니 질문의 상황과 범위, 해설을 고치세요.\n${problems.join('\n')}\n` : '';
+      problems = [];
+      let generated: unknown;
+      try {
+        generated = await generateJson(
+          authorInstructions,
+          hint + '다음 카드로 두 문항의 질문과 피드백을 작성하세요.\n' + material
+            + '\n카드별 고정 보기. 각 choices의 첫째가 정답, 둘째가 비교할 보기입니다.\n' + JSON.stringify(frames),
+          generationSchema(lesson, provider),
+        );
+      } catch (error) {
+        // Provider/network failures are never retried automatically.
+        if (!(error instanceof QuizServiceError) || error.code !== 'AI_INVALID_OUTPUT') throw error;
+        last = error; problems = ['정해진 형식으로 두 문항을 모두 작성하세요.'];
+        continue;
+      }
+      const drafts = attachChoices(generated, lesson, frames, provider);
+      if (!drafts) problems.push('카드 0과 1에 한 문항씩, 글자 수 제한을 지켜 작성하세요. 보기와 정답 번호는 출력하지 마세요.');
+      for (const draft of drafts ?? []) {
+        const index = draft.evidenceCardIndex;
+        if (kept.has(index)) continue;
+        const problem = formatProblem(draft, lesson);
+        if (problem) problems.push(`카드 ${index}: ${problem}`); else kept.set(index, draft);
+      }
+      const questions = [...kept.values()].sort((a, b) => a.evidenceCardIndex - b.evidenceCardIndex);
+      if (questions.length < QUIZ_QUESTION_COUNT) {
+        last = new QuizServiceError('QUIZ_NOT_GROUNDED', '학습 자료에 맞는 문제를 준비하지 못했어요.');
+        // The topic and the rule are logged; a person's medicine name is not.
+        console.warn(`quiz format rejected: ${model} ${isPublic ? lesson.id : 'personal'} try${attempt} ${isPublic ? problems.join(' / ') : lesson.cards.map((card, index) => `${card.title}:${kept.has(index) ? 'ok' : 'x'}`).join(' ')}`);
+        continue;
+      }
+      let review: unknown;
+      try {
+        review = await generateJson(reviewInstructions, '학습 자료\n' + material + '\n검수할 문항\n' + JSON.stringify(questions), verificationSchema);
+      } catch (error) {
+        if (!(error instanceof QuizServiceError) || error.code !== 'AI_INVALID_OUTPUT') throw error;
+        last = error; continue;
+      }
+      if (verificationPassed(review)) {
+        const id = `quiz-${randomUUID()}`;
+        return { id, lessonId: lesson.id, generatedAt: new Date(now()).toISOString(), model, sourceDigest: digest,
+          questions: questions.map((question, index) => ({ ...reorderOptions(question, randomInt(2) === 1), id: `${id}-q${index + 1}` })) };
+      }
+      const failed = failedQuestions(review);
+      for (const [index, reason] of failed) { kept.delete(index); problems.push(`카드 ${index}: ${reason}`); }
+      last = new QuizServiceError('QUIZ_REVIEW_FAILED', '학습 자료와 맞는지 재확인이 필요해요.');
+      console.warn(`quiz review rejected: ${model} ${isPublic ? lesson.id : 'personal'} try${attempt} ${lesson.cards.map((card, index) => `${card.title}:${failed.get(index)?.split(' ')[0] ?? 'ok'}`).join(' ')}`
+        + (isPublic ? ` ${JSON.stringify([...failed.values()])}` : ''));
     }
+    throw last;
   }
 
   /** Server-only entry point. HTTP clients cannot submit lessons or source facts. */

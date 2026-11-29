@@ -30,6 +30,23 @@ const hardWording = /임부|수유부|이상\s*반응|투여|병용|허가\s*자
 const falseComfort = /무조건|(?:먹|쓰|복용하)지\s*말라(?:고|는)[^.]{0,20}(?:아니|아닌|다르|다릅|달라)|금지는?\s*아니/;
 const documentHunt = /(?:어느|어떤|무슨)\s*항목|항목에|적혀\s*있는\s*(?:말|것|내용)|적힌\s*(?:말|것|내용)|무슨\s*말/;
 
+/** The first wording problem of a personal question, in words the next attempt can act on. */
+function personalWordingProblem(question: QuestionDraft, lesson: Lesson): string | null {
+  const card = lesson.cards[question.evidenceCardIndex];
+  const topic = card && topicFrame(card);
+  if (!topic) return null;
+  const spoken = [question.prompt, question.explanation, question.misconception].join(' ');
+  if (!question.prompt.includes(topic.mention)) return `질문에 ‘${topic.mention}’이라는 낱말을 그대로 넣으세요.`;
+  if (question.prompt.length > 80) return '질문을 80자 안으로 줄이세요.';
+  const hard = hardWording.exec(spoken)?.[0];
+  if (hard) return `‘${hard}’이라는 어려운 말을 빼고 쉬운 말로 쓰세요.`;
+  const hunt = documentHunt.exec(question.prompt)?.[0];
+  if (hunt) return `‘${hunt}’처럼 문서 내용을 찾는 질문 대신 생활 상황을 물으세요.`;
+  const comfort = falseComfort.exec(spoken)?.[0];
+  if (comfort) return `‘${comfort}’ 표현을 빼고 설명서의 안내만 쓰세요.`;
+  return null;
+}
+
 // A general statement is misleading when the identifying scope appears only
 // on the preceding screen or in the answer choices.
 function hasRequiredContext(question: QuestionDraft, lesson: Lesson): boolean {
@@ -44,32 +61,28 @@ function hasRequiredContext(question: QuestionDraft, lesson: Lesson): boolean {
   if (lesson.id === 'read-evidence' && index === 1) {
     return /약/.test(prompt) && /음식|식품/.test(prompt) && !/두\s*약|약끼리|약과\s*(?:다른\s*)?약/.test(prompt);
   }
-  const card = lesson.cards[index];
-  const topic = card && topicFrame(card);
-  if (topic) {
-    const spoken = [prompt, question.explanation, question.misconception].join(' ');
-    // Short, everyday wording for older readers; document hunting is not the goal.
-    if (!prompt.includes(topic.mention) || prompt.length > 80 || hardWording.test(spoken) || documentHunt.test(prompt) || falseComfort.test(spoken)) return false;
-  }
-  if (/^medicine-\d+$/.test(lesson.id) && card.title === '어디에 보관하면 될까요?' && card.body.includes('기밀용기') && card.body.includes('실온')) {
-    return prompt.includes('용기') && /장소|자리|위치|집|곳|어디/.test(prompt)
-      && /이미|이제|먼저|확인|살펴|고른|담[겨아았은고]|닫[았은고]|챙[겼긴]|정했|준비|맞(?:췄|춰)/.test(prompt) && !/온도|실온/.test(prompt);
-  }
   return true;
 }
 
 /** Catch easily recognizable failures; interpretation still needs a separate review. */
-export function fitsQuestionFormat(question: QuestionDraft, lesson: Lesson): boolean {
+export function formatProblem(question: QuestionDraft, lesson: Lesson): string | null {
   const compact = (text: string) => text.replace(/[\s.,!?“”‘’"']/g, '');
   const wording = [question.prompt, question.explanation, question.misconception].join('\n');
   const claimsProductEquivalence = lesson.id === 'basics' && question.evidenceCardIndex === 1
     && /(?:같은|동일한|똑같은)\s*(?:약(?:이|을|일|인|으로|입|예|[\s.,?]|$)|의약품|제품)|(?:약|제품)(?:이|은|도)\s*(?:같|동일|똑같)|대체|바꿔\s*(?:먹|복용)/.test(wording);
-  return question.evidenceQuote === cardText(lesson, question.evidenceCardIndex)
-    && hasRequiredContext(question, lesson)
-    && !claimsProductEquivalence
-    && !question.options.some(option => affirmation.test(option))
-    && !compact(question.prompt).includes(compact(question.options[question.answerIndex]))
-    && !genericStem.test(question.prompt)
-    && !nestedNegation.test(question.prompt)
-    && !unsafeDistractor.test(question.options[1 - question.answerIndex]);
+  if (question.evidenceQuote !== cardText(lesson, question.evidenceCardIndex)) return '카드 번호와 인용문을 맞추세요.';
+  const personal = personalWordingProblem(question, lesson);
+  if (personal) return personal;
+  if (!hasRequiredContext(question, lesson)) return 'focus에 있는 약 이름, 음식 종류, 이미 확인한 조건을 질문에 직접 밝히세요.';
+  if (claimsProductEquivalence) return '성분이 겹치는 것을 같은 약이라고 넓히지 마세요.';
+  if (question.options.some(option => affirmation.test(option))) return '맞아요·아니에요 보기를 쓰지 마세요.';
+  if (compact(question.prompt).includes(compact(question.options[question.answerIndex]))) return `질문에 정답 ‘${question.options[question.answerIndex]}’을 쓰지 마세요.`;
+  if (genericStem.test(question.prompt)) return '‘맞는 것은’처럼 묻지 말고 구체적으로 물으세요.';
+  if (nestedNegation.test(question.prompt)) return '이중 부정을 빼고 긍정형으로 물으세요.';
+  if (unsafeDistractor.test(question.options[1 - question.answerIndex])) return '위험한 행동을 보기로 쓰지 마세요.';
+  return null;
+}
+
+export function fitsQuestionFormat(question: QuestionDraft, lesson: Lesson): boolean {
+  return formatProblem(question, lesson) === null;
 }

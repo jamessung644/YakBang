@@ -50,7 +50,7 @@ test('generates then separately verifies, deduplicates in flight and caches only
   assert.equal(calls, 2);
 });
 
-test('fabricated evidence is regenerated once, never reviewed or returned when still invalid', async () => {
+test('fabricated evidence is regenerated at most twice, never reviewed or returned when still invalid', async () => {
   let calls = 0;
   const questions = drafts();
   questions[0].evidenceQuote = `${lesson.cards[0].body} 바로잡기:`;
@@ -61,7 +61,7 @@ test('fabricated evidence is regenerated once, never reviewed or returned when s
   } });
   await assert.rejects(service.getQuiz(lesson.id), (error: unknown) => error instanceof QuizServiceError && error.code === 'QUIZ_NOT_GROUNDED');
   await assert.rejects(service.getQuiz(lesson.id), (error: unknown) => error instanceof QuizServiceError && error.code === 'RETRY_LATER');
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
 });
 
 test('invalid structure or output gets one fresh generation followed by verification before caching', async () => {
@@ -100,21 +100,21 @@ test('a failed review regenerates and verifies the fresh questions once before r
   assert.equal(calls, 4);
 });
 
-test('two failed reviews are not returned or cached, then manual retry observes cooldown', async () => {
+test('three failed reviews are not returned or cached, then manual retry observes cooldown', async () => {
   let clock = Date.UTC(2026, 10, 6);
   let calls = 0;
   const rejected = approved();
   rejected.questions[0].answerCorrect = false;
   const service = createQuizService({ apiKey: 'test', now: () => clock, fetch: async () => {
     calls++;
-    return geminiResponse(calls % 2 === 1 ? { questions: drafts() } : calls <= 4 ? rejected : approved());
+    return geminiResponse(calls % 2 === 1 ? { questions: drafts() } : calls <= 6 ? rejected : approved());
   } });
   await assert.rejects(service.getQuiz(lesson.id), (error: unknown) => error instanceof QuizServiceError && error.code === 'QUIZ_REVIEW_FAILED');
   await assert.rejects(service.getQuiz(lesson.id), (error: unknown) => error instanceof QuizServiceError && error.code === 'RETRY_LATER');
-  assert.equal(calls, 4);
+  assert.equal(calls, 6);
   clock += 4_001;
   assert.ok(parseGeneratedQuiz(await service.getQuiz(lesson.id), lesson));
-  assert.equal(calls, 6);
+  assert.equal(calls, 8);
 });
 
 test('verification requires every check and both distinct question indexes', () => {
@@ -157,7 +157,7 @@ test('partial quotes, generic prompts, yes/no answers and dangerous distractors 
       return geminiResponse({ questions });
     } });
     await assert.rejects(service.getQuiz(lesson.id), (e: unknown) => e instanceof QuizServiceError && e.code === 'QUIZ_NOT_GROUNDED');
-    assert.equal(calls, 2);
+    assert.equal(calls, 3);
   }
 });
 
@@ -193,7 +193,7 @@ test('same ingredient does not establish identical or interchangeable products i
     let calls = 0;
     const service = createQuizService({ apiKey: 'test', fetch: async () => { calls++; return geminiResponse({ questions }); } });
     await assert.rejects(service.getQuiz(source.id), (e: unknown) => e instanceof QuizServiceError && e.code === 'QUIZ_NOT_GROUNDED');
-    assert.equal(calls, 2);
+    assert.equal(calls, 3);
   }
 });
 
@@ -314,4 +314,27 @@ test('HTTP boundary rejects arbitrary facts, wrong methods, cross origins, overs
     server.closeAllConnections();
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
+});
+
+test('a question that passed is kept while only the rejected one is rewritten with the reviewer reason', async () => {
+  const bodies: string[] = [];
+  const service = createQuizService({ apiKey: 'test', fetch: async (_url, init) => {
+    bodies.push(init?.body as string);
+    if (bodies.length === 1) return geminiResponse({ questions: drafts() });
+    if (bodies.length === 2) { const review = approved(); review.approved = false; review.questions[1].learningTaskFits = false; review.questions[1].reason = '범위를 좁혀야 합니다.'; return geminiResponse(review); }
+    if (bodies.length === 3) { const questions = drafts(); questions[0].explanation = '바뀌면 안 되는 첫 문항의 새 해설이에요.'; questions[1].explanation = '펙소페나딘은 흡수량이 줄 수 있어요.'; return geminiResponse({ questions }); }
+    return geminiResponse(approved());
+  } });
+  const quiz = await service.getQuiz(lesson.id);
+  assert.equal(bodies.length, 4);
+  assert.ok(bodies[2].includes('범위를 좁혀야 합니다.'));
+  assert.equal(quiz.questions[0].explanation, drafts()[0].explanation);
+  assert.equal(quiz.questions[1].explanation, '펙소페나딘은 흡수량이 줄 수 있어요.');
+  assert.ok(bodies[3].includes('펙소페나딘은 흡수량이 줄 수 있어요.'));
+});
+
+test('an unapproved review that names no failure trusts neither question', async () => {
+  let calls = 0;
+  const service = createQuizService({ apiKey: 'test', fetch: async () => geminiResponse(++calls % 2 ? { questions: drafts() } : { ...approved(), approved: false }) });
+  await assert.rejects(service.getQuiz(lesson.id), (error: unknown) => error instanceof QuizServiceError && error.code === 'QUIZ_REVIEW_FAILED');
 });

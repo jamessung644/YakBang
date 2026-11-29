@@ -12,7 +12,7 @@ const detail = (): DrugDetail => ({
   itemSeq: '202106092', itemName: '시험용제품정', manufacturer: '시험용 제조사',
   ingredientLabel: '시험용 성분', ingredientEng: [], productType: null,
   sourceUrl: 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092',
-  sections: { efficacy: '이 약은 일부 증상의 일시적인 완화에 사용합니다.', storage: '습기를 피하고 어린이의 손이 닿지 않는 곳에 보관하십시오.', precautions: null, usage: '1일 3회 1정씩 복용합니다.', warnings: null, interactions: null, sideEffects: null },
+  sections: { efficacy: '이 약은 일부 증상의 일시적인 완화에 사용합니다.', storage: '습기를 피해 실온에서 보관하십시오.', precautions: null, usage: '1일 3회 1정씩 복용합니다.', warnings: null, interactions: null, sideEffects: null },
   sectionSources: { efficacy: 'patient_leaflet', storage: 'patient_leaflet', usage: 'patient_leaflet' },
   detailStatus: 'available', source: '식품의약품안전처', retrievedAt: '2026-11-06T00:00:00.000Z',
 });
@@ -88,9 +88,9 @@ test('personalized quiz uses the existing generation and independent review whil
   const value = detail();
   const { lesson } = buildPersonalLesson(value);
   const drafts = lesson.cards.map((card, index) => ({
-    prompt: index === 0 ? '가족에게 이 약의 효과를 설명하려고 해요. 어떻게 말할까요?' : '집에서 보관 장소를 고르고 있어요. 어떤 점을 살펴볼까요?',
+    prompt: index === 0 ? '가족에게 이 약의 효과를 설명하려고 해요. 어떻게 말할까요?' : '집에서 약을 둘 곳을 정해요. 설명서가 보관하라고 한 곳은 어디일까요?',
     explanation: card.body,
-    misconception: index === 0 ? '일부 증상을 일시적으로 덜어 주는 약이에요.' : '습기가 적고 어린이 손이 닿지 않는 곳을 찾아요.',
+    misconception: index === 0 ? '일부 증상을 일시적으로 덜어 주는 약이에요.' : '설명서는 습기를 피하는 곳을 안내해요.',
     evidenceCardIndex: index, evidenceQuote: cardText(lesson, index),
   }));
   let calls = 0;
@@ -140,7 +140,7 @@ test('review can reject an invented condition in personal questions even if the 
     return response(rejected);
   } });
   await assert.rejects(service.getQuizForLesson(lesson), (error: unknown) => error instanceof QuizServiceError && error.code === 'QUIZ_REVIEW_FAILED');
-  assert.equal(calls, 4);
+  assert.equal(calls, 6);
 });
 
 test('legacy true/false choices cannot pass as personalized content choices', async () => {
@@ -161,7 +161,7 @@ test('model-invented indications, unsafe storage options and unsupported evidenc
     let calls = 0;
     const service = createQuizService({ apiKey: 'test', fetch: async () => { calls++; return response({ questions }); } });
     await assert.rejects(service.getQuizForLesson(lesson), (e: unknown) => e instanceof QuizServiceError && e.code === 'QUIZ_NOT_GROUNDED');
-    assert.equal(calls, 2);
+    assert.equal(calls, 3);
   }
   const novel = detail();
   novel.ingredientLabel = null;
@@ -179,7 +179,7 @@ test('unmatched efficacy can still be read as detail while education uses an off
   const original = structuredClone(product);
   const { lesson } = buildPersonalLesson(product);
   assert.deepEqual(product, original);
-  assert.deepEqual(quizFrames(lesson)?.map(frame => frame.choices[0]), ['약에 들어 있는 성분 이름', '약을 두는 곳의 온도']);
+  assert.deepEqual(quizFrames(lesson)?.map(frame => frame.choices[0]), ['약에 들어 있는 성분 이름', '실온']);
   assert.match(lesson.cards[0].body, /시험용 성분/);
   assert.match(lesson.cards[1].body, /실온보관/);
 });
@@ -189,17 +189,15 @@ test('official effect, ingredients, storage and precautions use source-specific 
   product.sections.efficacy = '이 약은 감기로 인한 발열 및 동통(통증)에 사용합니다.';
   product.sections.storage = '실온에서 보관하십시오. 어린이의 손이 닿지 않는 곳에 보관하십시오.';
   assert.deepEqual(quizFrames(buildPersonalLesson(product).lesson)?.map(frame => frame.choices),
-    [['열', '높은 혈압'], ['어린이 손이 닿는지', '보관 장소의 온도']]);
+    [['통증', '발열'], ['실온', '냉장고 안']]);
   product.sections.efficacy = null;
   product.sections.storage = '기밀용기, 실온보관';
   product.sectionSources = { storage: 'product_permit' };
   const { lesson } = buildPersonalLesson(product);
   assert.deepEqual(quizFrames(lesson)?.map(frame => frame.choices),
-    [['약에 들어 있는 성분 이름', '약을 판매할 때 쓰는 제품 이름'], ['약을 두는 곳의 온도', '약을 담는 용기']]);
-  const storage = { options: [...quizFrames(lesson)![1].choices], answerIndex: 0, explanation: lesson.cards[1].body,
-    misconception: lesson.cards[1].body, evidenceCardIndex: 1, evidenceQuote: cardText(lesson, 1) };
-  assert.equal(fitsQuestionFormat({ ...storage, prompt: '약의 보관 안내에 적힌 기밀용기라는 말은 무엇에 관한 조건일까요?' }, lesson), false);
-  assert.equal(fitsQuestionFormat({ ...storage, prompt: '약을 담은 용기는 확인했어요. 집에서 보관할 자리를 고를 때 무엇을 더 살펴볼까요?' }, lesson), true);
+    [['약에 들어 있는 성분 이름', '약을 판매할 때 쓰는 제품 이름'], ['실온', '냉장고 안']]);
+  product.sections.storage = '2~8℃ 냉장보관'; // never offered against room temperature
+  assert.notEqual(quizFrames(buildPersonalLesson(product).lesson)?.[1]?.choices[0], '실온');
   product.sections.storage = null;
   product.sections.precautions = '이 약에 알레르기가 있는 사람은 복용하지 마십시오.';
   product.sectionSources = { precautions: 'patient_leaflet' };
@@ -233,7 +231,7 @@ test('two negations in one personalized question are rejected before review', as
     return response({ questions: drafts });
   } });
   await assert.rejects(service.getQuizForLesson(lesson), (error: unknown) => error instanceof QuizServiceError && error.code === 'QUIZ_NOT_GROUNDED');
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
 });
 
 const leaflet = (): DrugDetail => ({ ...detail(), sections: {
@@ -290,6 +288,22 @@ test('qualified, ambiguous or unexplained items are never turned into a question
   assert.equal(personalTopics(sun).some(topic => topic.kind === 'activity'), false);
 });
 
+test('a disease that only describes the patient or qualifies a symptom is never taught as the use', () => {
+  const use = (efficacy: string) => {
+    const value = leaflet(); value.sections.efficacy = efficacy;
+    const topic = personalTopics(value).find(item => item.kind === 'use');
+    return topic ? topicFrame(topic.card)!.choices[0] : null;
+  };
+  assert.equal(use('1. 본태성 고혈압 2. 고혈압의 치료요법으로서, 고혈압을 동반한 제2형 당뇨병성 만성 신장질환 환자의 단백뇨 감소'), '높은 혈압');
+  assert.equal(use('제2형 당뇨병 환자의 (1) 심근경색증 위험성 감소 (2) 협심증에 대한 위험성 감소 2. 원발성 고콜레스테롤혈증'), '높은 콜레스테롤');
+  assert.equal(use('불안정형 협심증에서 혈전 생성 억제'), '피가 굳어 생긴 덩어리');
+  assert.equal(use('간기능 개선과 염증성 소장 질환의 소화불량에 사용합니다.'), null);
+  assert.equal(use('이 약은 감기로 인한 발열에 사용합니다.'), null);
+  assert.equal(use('제2형 당뇨병 환자의 혈당조절을 향상시키기 위해'), '높은 혈당');
+  assert.equal(use('천식환자의 치료'), '천식');
+  assert.equal(use('고혈압 환자의 부종'), null);
+});
+
 test('permit prose never teaches a drug interaction location, and keeps whole food sentences', () => {
   const value = leaflet();
   value.sections = { ...value.sections, efficacy: '본태고혈압', interactions: null, sideEffects: null,
@@ -297,7 +311,7 @@ test('permit prose never teaches a drug interaction location, and keeps whole fo
   value.sectionSources = { efficacy: 'product_permit', precautions: 'product_permit', storage: 'product_permit' };
   const topics = personalTopics(value);
   assert.deepEqual(topics.map(topic => topic.kind), ['use', 'sideEffect', 'food']);
-  assert.match(topics[1].card.body, /모두에게 생기는 것은 아니지만/);
+  assert.match(topics[1].card.body, /모두에게 생기는 것은 아니에요/);
   assert.ok(topics[2].card.body.includes('자몽쥬스와 병용투여를 권장하지 않는다.'));
 });
 
@@ -310,6 +324,22 @@ test('hard wording, document hunting and false comfort are rejected for personal
   for (const bad of [{ prompt: '이 약과 함께 쓰는 약은 어느 항목에 나올까요?' }, { prompt: '설명서에 함께 먹지 말라고 적혀 있는 말은 무엇일까요?' }, { explanation: '병용 투여를 피해요.' }, { misconception: '먹지 말라는 뜻은 아니에요.' }, { prompt: `${'집에 있는 약을 하나하나 살펴보고 있어요. '.repeat(3)}함께 먹지 말라고 한 것은 무엇일까요?` }]) {
     assert.equal(fitsQuestionFormat({ ...good, ...bad }, lesson), false, JSON.stringify(bad));
   }
+});
+
+test('every choice any topic can produce satisfies the delivered quiz limits', () => {
+  const drugs = ['와파린', '항응고제', '당뇨약', '통풍약', '관절염약', '알코올', '아스피린', '해열진통제', '진정제', '수면제', '이뇨제', '제산제', '리튬', '디곡신', '테오필린'];
+  let checked = 0;
+  for (const stop of drugs) for (const ask of drugs) {
+    if (stop === ask) continue;
+    const value = leaflet(); value.sections.interactions = `${stop}, 다른 약과 함께 복용하지 마십시오.\n\n${ask}, 기타 약을 복용하는 환자는 의사 또는 약사와 상의하십시오.`;
+    for (const topic of personalTopics(value)) {
+      const frame = topicFrame(topic.card)!;
+      assert.notEqual(frame.choices[0], frame.choices[1]);
+      for (const choice of frame.choices) assert.ok(choice.length >= 2 && choice.length <= 30, choice);
+      if (topic.kind === 'interaction') checked++;
+    }
+  }
+  assert.ok(checked > 150);
 });
 
 test('topics rotate on the Korean date and an unrelated card cannot supply choices', () => {
