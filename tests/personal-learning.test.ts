@@ -189,7 +189,7 @@ test('official effect, ingredients, storage and precautions use source-specific 
   product.sections.efficacy = '이 약은 감기로 인한 발열 및 동통(통증)에 사용합니다.';
   product.sections.storage = '실온에서 보관하십시오. 어린이의 손이 닿지 않는 곳에 보관하십시오.';
   assert.deepEqual(quizFrames(buildPersonalLesson(product).lesson)?.map(frame => frame.choices),
-    [['발열', '고혈압'], ['어린이 손이 닿는지', '보관 장소의 온도']]);
+    [['열', '높은 혈압'], ['어린이 손이 닿는지', '보관 장소의 온도']]);
   product.sections.efficacy = null;
   product.sections.storage = '기밀용기, 실온보관';
   product.sectionSources = { storage: 'product_permit' };
@@ -245,54 +245,71 @@ const leaflet = (): DrugDetail => ({ ...detail(), sections: {
   storage: '실온에서 보관하십시오. 어린이의 손이 닿지 않는 곳에 보관하십시오.',
 }, sectionSources: Object.fromEntries(['efficacy', 'usage', 'precautions', 'interactions', 'sideEffects', 'storage'].map(key => [key, 'patient_leaflet'])) });
 
-test('a full leaflet teaches use, other medicines, people, symptoms, drinks and activities before storage or ingredient names', () => {
-  const topics = personalTopics(leaflet());
-  assert.deepEqual(topics.map(topic => topic.kind), ['use', 'interaction', 'people', 'sideEffect', 'food', 'activity']);
-  const seen = new Set([0, 1, 2].flatMap(rotation => buildPersonalLesson(leaflet(), rotation).lesson.cards.map(card => card.title)));
-  assert.equal(seen.size, 6);
-  for (let rotation = 0; rotation < 6; rotation++) {
+test('a full leaflet teaches facts of this medicine; general advice, storage and ingredient names are only fallbacks', () => {
+  assert.deepEqual(personalTopics(leaflet()).map(topic => topic.kind), ['use', 'sideEffect', 'interaction', 'food', 'activity']);
+  const seen = new Set([0, 1, 2, 3, 4].flatMap(rotation => buildPersonalLesson(leaflet(), rotation).lesson.cards.map(card => card.title)));
+  assert.equal(seen.size, 5);
+  for (let rotation = 0; rotation < 5; rotation++) {
     const { lesson } = buildPersonalLesson(leaflet(), rotation);
     assert.equal(lesson.cards.some(card => /보관|성분 이름/.test(card.title)), false);
     assert.equal(JSON.stringify(lesson).includes('1일 3회'), false);
     for (const [index, frame] of quizFrames(lesson)!.entries()) {
       assert.ok(cardText(lesson, index).length <= 240);
-      for (const choice of frame.choices) assert.ok(choice.length >= 2 && choice.length <= 85);
+      for (const choice of frame.choices) assert.ok(choice.length >= 2 && choice.length <= 30);
     }
+  }
+  const little = leaflet(); little.sections.efficacy = '새로운 증상에 사용합니다.'; little.sections.interactions = null;
+  little.sections.precautions = '이 약을 복용하기 전에 고령자는 의사 또는 약사와 상의하십시오.';
+  assert.deepEqual(personalTopics(little).map(topic => topic.kind), ['people']);
+});
+
+test('asking a pharmacist is never the wrong answer and no option models a risky action as right', () => {
+  const only = leaflet(); only.sections.interactions = '진정제와 함께 복용하지 마십시오.';
+  assert.equal(personalTopics(only).some(topic => topic.kind === 'interaction'), false);
+  for (const value of [leaflet(), { ...leaflet(), sections: { ...leaflet().sections, interactions: '와파린을 복용하는 환자는 의사 또는 약사와 상의하십시오.' } }]) {
+    for (const topic of personalTopics(value)) assert.equal(/상의|빼기|중단|끊/.test(topicFrame(topic.card)!.choices[1]), false);
   }
 });
 
-test('qualified or ambiguous list items are never shortened into a different fact', () => {
+test('qualified, ambiguous or unexplained items are never turned into a question', () => {
   const bodies = personalTopics(leaflet()).map(topic => topic.card.body).join('\n');
-  assert.ok(bodies.includes('“와파린”에 대해 의사 또는 약사와 상의하라고'));
-  assert.equal(/“(?:알코올|아스피린|고혈압)”에 대해/.test(bodies), false);
-  assert.equal(bodies.includes('“근육통”이라는 말이 부작용'), false);
+  assert.ok(bodies.includes('“진정제(긴장을 가라앉히는 약)”는 이 약과 함께 먹지 말라고'));
+  assert.ok(bodies.includes('“와파린(피가 굳는 것을 막는 약)”을 먹고 있다면 의사나 약사와 상의하라고'));
+  assert.equal(/알코올|아스피린|임부|수유부|소아/.test(bodies), false);
   const gout = leaflet(); gout.sections.efficacy = '이 약은 급성통풍에 사용합니다.';
   assert.equal(personalTopics(gout).some(topic => topic.kind === 'use'), false);
   const background = leaflet(); background.sections.efficacy = '이 약은 고위험군(고혈압, 당뇨병 환자)의 혈전 생성 억제에 사용합니다.';
-  const use = personalTopics(background).find(topic => topic.kind === 'use')!;
-  assert.equal(topicFrame(use.card)!.choices[0], '혈전');
-  assert.equal(/고혈압|당뇨병/.test(topicFrame(use.card)!.choices[1]), false);
+  const use = topicFrame(personalTopics(background)[0].card)!;
+  assert.equal(use.choices[0], '피가 굳어 생긴 덩어리');
+  assert.equal(/혈압|혈당/.test(use.choices[1]), false);
   const constitution = leaflet(); constitution.sections.efficacy = '묽은 변 또는 설사 경향이 있는 사람의 다음 증상 : 소화불량, 트림';
-  assert.equal(topicFrame(personalTopics(constitution)[0].card)!.choices[0], '소화불량');
-  const spelling = leaflet(); spelling.sections.efficacy = '천식의 방지, 알레르기비염 증상 완화';
-  for (let seed = 0; seed < 10; seed++) assert.notEqual(topicFrame(personalTopics({ ...spelling, itemSeq: `20210609${seed}` })[0].card)!.choices[1], '알레르기성 비염');
-  // Nested age groups: a two-month-old is in both lists, so neither age is taught.
-  const ages = leaflet(); ages.sections.precautions = '3개월 미만의 영아는 이 약을 복용하지 마십시오.\n\n이 약을 복용하기 전에 1세 미만의 영아는 의사 또는 약사와 상의하십시오.';
-  assert.equal(personalTopics(ages).some(topic => topic.kind === 'people'), false);
+  assert.equal(topicFrame(personalTopics(constitution)[0].card)!.choices[0], '소화가 안 되는 것');
+  const overlap = leaflet(); overlap.sections.sideEffects = '두통, 구역, 발진 등이 나타나는 경우 복용을 즉각 중지하고 의사 또는 약사와 상의하십시오.';
+  assert.equal(personalTopics(overlap).some(topic => topic.kind === 'sideEffect'), false);
+  const sun = leaflet(); sun.sections.sideEffects += ' 햇빛을 피하십시오.';
+  assert.equal(personalTopics(sun).some(topic => topic.kind === 'activity'), false);
 });
 
-test('permit prose teaches where a word appears without claiming an effect, and keeps whole food sentences', () => {
+test('permit prose never teaches a drug interaction location, and keeps whole food sentences', () => {
   const value = leaflet();
-  value.ingredientLabel = '암로디핀베실산염';
   value.sections = { ...value.sections, efficacy: '본태고혈압', interactions: null, sideEffects: null,
-    precautions: '1. 다음 환자에는 투여하지 말 것.\n1) 수유부\n2. 다음 환자에는 신중히 투여할 것.\n1) 고령자\n2) 임부(임신 3기)\n3. 이상반응\n1) 정신신경계 : 두통, 졸음\n4. 상호작용\n1) 와파린의 약동학에 영향을 주지 않았다.\n2) 자몽쥬스와 병용투여를 권장하지 않는다.\n5. 기타' };
+    precautions: '1. 다음 환자에는 투여하지 말 것.\n1) 수유부\n2. 다음 환자에는 신중히 투여할 것.\n1) 고령자\n3. 이상반응\n1) 정신신경계 : 두통, 졸음\n4. 상호작용\n1) 와파린의 약동학에 영향을 주지 않았다.\n2) 자몽쥬스와 병용투여를 권장하지 않는다.\n5. 기타' };
   value.sectionSources = { efficacy: 'product_permit', precautions: 'product_permit', storage: 'product_permit' };
   const topics = personalTopics(value);
-  assert.deepEqual(topics.map(topic => topic.kind), ['use', 'interaction', 'people', 'sideEffect', 'food']);
-  assert.match(topics[1].card.body, /영향이 있다는 뜻인지/);
-  assert.match(topics[2].card.body, /“고령자”에 대해 신중히 투여하라고/);
-  assert.ok(topics[4].card.body.includes('자몽쥬스와 병용투여를 권장하지 않는다.'));
-  for (const topic of topics) assert.ok(topicFrame(topic.card));
+  assert.deepEqual(topics.map(topic => topic.kind), ['use', 'sideEffect', 'food']);
+  assert.match(topics[1].card.body, /모두에게 생기는 것은 아니지만/);
+  assert.ok(topics[2].card.body.includes('자몽쥬스와 병용투여를 권장하지 않는다.'));
+});
+
+test('hard wording, document hunting and false comfort are rejected for personal questions', () => {
+  const { lesson } = buildPersonalLesson(leaflet(), 1);
+  const index = lesson.cards.findIndex(card => card.title.includes('함께 먹는 약'));
+  const frame = quizFrames(lesson)![index];
+  const good = { prompt: '집에 있는 약을 살펴요. 이 약과 함께 먹지 말라고 한 것은 무엇일까요?', options: [...frame.choices], answerIndex: 0, explanation: '이 약과 함께 먹지 말라고 해요.', misconception: '다른 약도 의사나 약사와 상의해요.', evidenceCardIndex: index, evidenceQuote: cardText(lesson, index) };
+  assert.equal(fitsQuestionFormat(good, lesson), true);
+  for (const bad of [{ prompt: '이 약과 함께 쓰는 약은 어느 항목에 나올까요?' }, { prompt: '설명서에 함께 먹지 말라고 적혀 있는 말은 무엇일까요?' }, { explanation: '병용 투여를 피해요.' }, { misconception: '먹지 말라는 뜻은 아니에요.' }, { prompt: `${'집에 있는 약을 하나하나 살펴보고 있어요. '.repeat(3)}함께 먹지 말라고 한 것은 무엇일까요?` }]) {
+    assert.equal(fitsQuestionFormat({ ...good, ...bad }, lesson), false, JSON.stringify(bad));
+  }
 });
 
 test('topics rotate on the Korean date and an unrelated card cannot supply choices', () => {

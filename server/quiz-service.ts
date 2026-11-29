@@ -8,7 +8,7 @@ import { quizFrames, type Frame } from './quiz-frames';
 
 export const DEFAULT_QUIZ_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_OPENAI_QUIZ_MODEL = 'gpt-6.2-sol';
-const PROMPT_VERSION = '2026-11-29-v10';
+const PROMPT_VERSION = '2026-11-29-v12';
 const REGENERATABLE_ERRORS = new Set(['AI_INVALID_OUTPUT', 'QUIZ_NOT_GROUNDED', 'QUIZ_REVIEW_FAILED']);
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -268,7 +268,7 @@ export function createQuizService(options: ServiceOptions) {
       const hint = error.code === 'QUIZ_REVIEW_FAILED'
         ? '두 카드에서 좁은 학습 목표를 다시 고르세요. 상황에 맞는 답이 하나뿐이고 오답도 안전한지, 피드백에 새 사실이 없는지 확인하세요. 보기는 바꿀 수 없으니 질문의 상황과 범위를 고치세요.'
           + (error instanceof QuizReviewError && error.reasons ? `\n검수자가 지적한 점:\n${error.reasons}` : '')
-        : '카드 번호와 인용문을 확인하세요. focus에 있는 약 이름, 음식·영양제 종류, 이미 확인한 보관 조건을 해당 질문에 직접 밝혀 주세요. 고정 보기가 답하는 내용은 질문으로 밝혀선 안 됩니다. 보기와 정답 번호는 출력하지 마세요.';
+        : '카드 번호와 인용문을 확인하세요. 개인 약 질문은 80자 안에서 mention 낱말을 넣고, 투여·상호작용·이상반응 같은 말과 ‘적혀 있는 것’을 묻는 표현을 쓰지 마세요. 해설에는 ‘무조건’, ‘먹지 말라는 것은 아니다’ 같은 말 없이 설명서의 안내만 쓰세요. focus에 있는 약 이름, 음식·영양제 종류, 이미 확인한 보관 조건을 해당 질문에 직접 밝혀 주세요. 고정 보기가 답하는 내용은 질문으로 밝혀선 안 됩니다. 보기와 정답 번호는 출력하지 마세요.';
       return generateAttempt(lesson, digest, frames, hint);
     }
   }
