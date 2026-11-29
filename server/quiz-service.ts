@@ -6,7 +6,7 @@ import { authorInstructions, fitsQuestionFormat, reviewInstructions } from './qu
 import { quizFrames, type Frame } from './quiz-frames';
 
 export const DEFAULT_QUIZ_MODEL = 'gemini-3.8-flash';
-const PROMPT_VERSION = '2026-11-19-v8.2';
+const PROMPT_VERSION = '2026-11-29-v9';
 const REGENERATABLE_ERRORS = new Set(['AI_INVALID_OUTPUT', 'QUIZ_NOT_GROUNDED', 'QUIZ_REVIEW_FAILED']);
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 

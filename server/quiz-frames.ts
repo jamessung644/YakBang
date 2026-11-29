@@ -1,16 +1,21 @@
 import { lessons } from '../src/data/content';
 import { cardText } from '../src/lib/quiz';
 import type { Lesson } from '../src/types';
+import { topicFrame } from './personal-topics';
 import { publicQuizChoices, publicQuizFocus } from './quiz-choice-catalog';
 
 export interface Frame {
   choices: readonly [string, string];
   focus?: string;
+  /** A word the question must contain so that it is clear on its own. */
+  mention?: string;
 }
 
 // Each personal frame corresponds to an identifiable fact in a complete,
 // official section. Neither choice directs a person to take a clinical action.
 export function personalFrame(card: Lesson['cards'][number]): Frame | null {
+  const topic = topicFrame(card);
+  if (topic) return topic;
   const { title, body } = card;
   if (title === '이 약의 성분 이름을 알아봐요' && /^식약처에 등록된 이 약의 성분명은 “[^”]+”입니다\.$/.test(body)) {
     return { choices: ['약에 들어 있는 성분 이름', '약을 판매할 때 쓰는 제품 이름'], focus: '원문의 성분 표기를 가족에게 보여 주는 상황에서 그 이름이 무엇을 가리키는지 묻기. 질문에 ‘성분명’으로 정답을 밝히지 않기.' };
