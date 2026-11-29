@@ -11,11 +11,12 @@ export function quizProviderConfig(setting: (name: string) => string | undefined
   return { provider: 'gemini', apiKey: setting('GEMINI_API_KEY'), model: setting('GEMINI_QUIZ_MODEL') };
 }
 
-/** OpenAI strict mode does not accept string lengths. The server checks lengths after generation. */
+/** OpenAI strict mode does not accept string lengths: state them in words, and check them on the server. */
 export function openaiStrictSchema(schema: unknown): unknown {
   if (Array.isArray(schema)) return schema.map(openaiStrictSchema);
   if (typeof schema !== 'object' || schema === null) return schema;
-  return Object.fromEntries(Object.entries(schema)
+  const limit = (schema as { maxLength?: unknown }).maxLength;
+  return Object.fromEntries([...Object.entries(schema), ...(typeof limit === 'number' ? [['description', `공백 포함 ${limit}자 이내`] as const] : [])]
     .filter(([key, value]) => !((key === 'minLength' || key === 'maxLength') && typeof value === 'number'))
     .map(([key, value]) => [key, openaiStrictSchema(value)]));
 }

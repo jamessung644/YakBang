@@ -32,7 +32,9 @@ test('GPT requests use strict structured output, are not stored, and keep the se
     assert.equal(body.text.format.strict, true);
     assert.equal(/"(?:min|max)Length"/.test(JSON.stringify(body.text.format.schema)), false);
     assert.equal(JSON.stringify(body).includes('secret'), false);
-    return answer(calls === 1 ? { questions: drafts } : approved);
+    assert.equal(JSON.stringify(body.text.format.schema).includes('\\n'), false);
+    if (calls === 1) assert.equal('evidenceQuote' in body.text.format.schema.properties.questions.items.properties, false);
+    return answer(calls === 1 ? { questions: drafts.map(({ evidenceQuote: _quote, ...draft }) => draft) } : approved);
   } });
   const quiz = await service.getQuiz(lesson.id);
   assert.equal(quiz.model, DEFAULT_OPENAI_QUIZ_MODEL);
@@ -54,5 +56,5 @@ test('refused, cut-off, unauthorized and rate-limited GPT answers never become a
 
 test('strict schema keeps array and enum limits while dropping only string lengths', () => {
   assert.deepEqual(openaiStrictSchema({ type: 'array', minItems: 0, items: { type: 'string', minLength: 8, maxLength: 9, enum: ['a'] } }),
-    { type: 'array', minItems: 0, items: { type: 'string', enum: ['a'] } });
+    { type: 'array', minItems: 0, items: { type: 'string', enum: ['a'], description: '공백 포함 9자 이내' } });
 });

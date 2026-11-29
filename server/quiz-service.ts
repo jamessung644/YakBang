@@ -8,7 +8,7 @@ import { quizFrames, type Frame } from './quiz-frames';
 
 export const DEFAULT_QUIZ_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_OPENAI_QUIZ_MODEL = 'gpt-6.2-sol';
-const PROMPT_VERSION = '2026-11-29-v9';
+const PROMPT_VERSION = '2026-11-29-v10';
 const REGENERATABLE_ERRORS = new Set(['AI_INVALID_OUTPUT', 'QUIZ_NOT_GROUNDED', 'QUIZ_REVIEW_FAILED']);
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -30,7 +30,18 @@ const questionSchema = {
   },
   required: ['prompt', 'explanation', 'misconception', 'evidenceCardIndex', 'evidenceQuote'],
 };
-function generationSchema(lesson: Lesson) {
+function generationSchema(lesson: Lesson, provider: QuizProvider) {
+  if (provider === 'openai') {
+    // OpenAI rejects multi-line enum values. The model picks the card number and
+    // the server attaches that card's exact text, so a quote cannot be altered.
+    const { evidenceQuote: _quote, ...properties } = questionSchema.properties;
+    return {
+      type: 'object', additionalProperties: false,
+      properties: { questions: { type: 'array', minItems: 0, maxItems: QUIZ_QUESTION_COUNT,
+        items: { ...questionSchema, properties, required: questionSchema.required.filter(key => key !== 'evidenceQuote') } } },
+      required: ['questions'],
+    };
+  }
   return {
     type: 'object', additionalProperties: false,
     properties: {
@@ -85,13 +96,13 @@ function sourceMaterial(lesson: Lesson): string {
   })), sources: lesson.sources });
 }
 
-function attachChoices(generated: unknown, lesson: Lesson, frames: Frame[]): QuestionDraft[] | null {
+function attachChoices(generated: unknown, lesson: Lesson, frames: Frame[], provider: QuizProvider): QuestionDraft[] | null {
   if (!object(generated) || !Array.isArray(generated.questions)) return null;
   const drafts = [];
   for (const item of generated.questions) {
     if (!object(item) || 'options' in item || 'answerIndex' in item
       || (item.evidenceCardIndex !== 0 && item.evidenceCardIndex !== 1)) return null;
-    drafts.push({ ...item, options: [...frames[item.evidenceCardIndex].choices], answerIndex: 0 });
+    drafts.push({ ...item, ...(provider === 'openai' ? { evidenceQuote: cardText(lesson, item.evidenceCardIndex) } : {}), options: [...frames[item.evidenceCardIndex].choices], answerIndex: 0 });
   }
   return parseQuestionDrafts(drafts, lesson);
 }
@@ -108,6 +119,17 @@ export function verificationPassed(value: unknown): boolean {
     seen.add(question.index);
   }
   return true;
+}
+
+/** Keeps the reviewer's own words for the one retry; they are never sent to the browser. */
+class QuizReviewError extends QuizServiceError {
+  constructor(public readonly reasons: string) { super('QUIZ_REVIEW_FAILED', '학습 자료와 맞는지 재확인이 필요해요.'); }
+}
+function rejectedReasons(review: unknown): string {
+  if (!object(review) || !Array.isArray(review.questions)) return '';
+  return review.questions.filter(object)
+    .filter(row => Object.values(row).includes(false) && typeof row.reason === 'string')
+    .map(row => `문항 ${row.index}: ${(row.reason as string).slice(0, 300)}`).join('\n');
 }
 
 interface ServiceOptions {
@@ -180,6 +202,14 @@ export function createQuizService(options: ServiceOptions) {
     }
     // Never echo upstream bodies: they can contain infrastructure or account details.
     if (!response.ok) {
+      // Short machine codes only: upstream messages can contain part of a key or account details.
+      let code = '';
+      try {
+        const body: unknown = await response.clone().json();
+        const error = object(body) && object(body.error) ? body.error : {};
+        code = [error.type, error.code, error.param, error.status].map(value => typeof value === 'string' && /^[\w.[\]-]{1,80}$/.test(value) ? value : '-').join(' ');
+      } catch { /* no readable body */ }
+      console.error(`quiz provider error: ${provider} ${model} HTTP ${response.status} ${code}`);
       if (response.status === 429) throw new QuizServiceError('AI_BUSY', 'AI 요청이 잠시 몰렸어요. 조금 뒤 다시 시도해 주세요.', 429);
       if ([400, 401, 403, 404].includes(response.status)) throw new QuizServiceError('AI_NOT_CONFIGURED', '지금은 문제 기능을 사용할 수 없어요. 설명은 계속 읽을 수 있어요.', 503, false);
       throw new QuizServiceError('AI_UNAVAILABLE', 'AI 문제를 준비하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -200,9 +230,9 @@ export function createQuizService(options: ServiceOptions) {
       authorInstructions,
       retryHint + '다음 카드로 두 문항의 질문과 피드백을 작성하세요.\n' + material
         + '\n카드별 고정 보기. 각 choices의 첫째가 정답, 둘째가 비교할 보기입니다.\n' + JSON.stringify(frames),
-      generationSchema(lesson),
+      generationSchema(lesson, provider),
     );
-    const questions = attachChoices(generated, lesson, frames);
+    const questions = attachChoices(generated, lesson, frames, provider);
     if (!questions || !questions.every(question => fitsQuestionFormat(question, lesson))) {
       throw new QuizServiceError('QUIZ_NOT_GROUNDED', '학습 자료에 맞는 문제를 준비하지 못했어요.');
     }
@@ -212,7 +242,14 @@ export function createQuizService(options: ServiceOptions) {
       '학습 자료\n' + material + '\n검수할 문항\n' + JSON.stringify(questions),
       verificationSchema,
     );
-    if (!verificationPassed(review)) throw new QuizServiceError('QUIZ_REVIEW_FAILED', '학습 자료와 맞는지 재확인이 필요해요.');
+    if (!verificationPassed(review)) {
+      // Public lessons only: personal lessons name a person's registered medicine.
+      const rows = object(review) && Array.isArray(review.questions) ? review.questions.filter(object) : [];
+      const failed = rows.map(row => `${row.index}:${Object.keys(row).filter(key => row[key] === false).join('+') || 'ok'}`).join(' ');
+      console.warn(`quiz review rejected: ${model} ${catalogue.has(lesson.id) ? lesson.id : 'personal'} ${failed}`
+        + (catalogue.has(lesson.id) ? ` ${JSON.stringify(questions.map((q, i) => ({ q: q.prompt, e: q.explanation, m: q.misconception, reason: rows[i]?.reason })))}` : ''));
+    }
+    if (!verificationPassed(review)) throw new QuizReviewError(rejectedReasons(review));
     const id = `quiz-${randomUUID()}`;
     return { id, lessonId: lesson.id, generatedAt: new Date(now()).toISOString(), model, sourceDigest: digest,
       questions: questions.map((question, index) => ({ ...reorderOptions(question, randomInt(2) === 1), id: `${id}-q${index + 1}` })) };
@@ -226,7 +263,8 @@ export function createQuizService(options: ServiceOptions) {
       // One fresh attempt only; it must pass the same grounding and AI checks.
       // Provider/network failures are never retried automatically.
       const hint = error.code === 'QUIZ_REVIEW_FAILED'
-        ? '두 카드에서 좁은 학습 목표를 다시 고르세요. 상황에 맞는 답이 하나뿐이고 오답도 안전한지, 피드백에 새 사실이 없는지 확인하세요.'
+        ? '두 카드에서 좁은 학습 목표를 다시 고르세요. 상황에 맞는 답이 하나뿐이고 오답도 안전한지, 피드백에 새 사실이 없는지 확인하세요. 보기는 바꿀 수 없으니 질문의 상황과 범위를 고치세요.'
+          + (error instanceof QuizReviewError && error.reasons ? `\n검수자가 지적한 점:\n${error.reasons}` : '')
         : '카드 번호와 인용문을 확인하세요. focus에 있는 약 이름, 음식·영양제 종류, 이미 확인한 보관 조건을 해당 질문에 직접 밝혀 주세요. 고정 보기가 답하는 내용은 질문으로 밝혀선 안 됩니다. 보기와 정답 번호는 출력하지 마세요.';
       return generateAttempt(lesson, digest, frames, hint);
     }
