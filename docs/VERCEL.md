@@ -21,6 +21,7 @@
 2. Environment Variables에 다음을 넣는다. 값은 저장소에 두지 않는다.
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `MFDS_API_KEY`, `GOOGLE_VISION_API_KEY`, `GEMINI_API_KEY`
+   - GPT 출제: `OPENAI_API_KEY`(선택 `OPENAI_QUIZ_MODEL`, 기본 `gpt-6.2-sol`). 이 키가 있으면 GPT만 쓰고, 없으면 `GEMINI_API_KEY`로 Gemini를 쓴다.
    - 선택: `GEMINI_QUIZ_MODEL`
 3. Supabase Authentication → URL Configuration → Redirect URLs에 `https://<배포주소>/auth/callback`을 추가한다. 기존 Site URL은 바꾸지 않는다.
 

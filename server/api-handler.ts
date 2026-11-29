@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createQuizMiddleware } from './quiz-api';
+import { quizProviderConfig } from './quiz-provider';
 import { createQuizService } from './quiz-service';
 import { createYakbangMiddleware } from './yakbang-api';
 
@@ -28,15 +29,15 @@ export function restoreRoutedUrl(rawUrl: string | undefined): string {
  * Vercel function. Secrets come only from the given environment and stay on the server.
  */
 export function createApiHandler(env: Env) {
+  const quiz = quizProviderConfig(name => env[name]);
   const middlewares: Middleware[] = [
-    createQuizMiddleware(createQuizService({ apiKey: env.GEMINI_API_KEY, model: env.GEMINI_QUIZ_MODEL })),
+    createQuizMiddleware(createQuizService(quiz)),
     createYakbangMiddleware({
       supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
       supabaseAnonKey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       mfdsApiKey: env.MFDS_API_KEY,
       visionApiKey: env.GOOGLE_VISION_API_KEY,
-      geminiApiKey: env.GEMINI_API_KEY,
-      quizModel: env.GEMINI_QUIZ_MODEL,
+      quiz,
     }),
   ];
   return async (request: IncomingMessage, response: ServerResponse): Promise<void> => {

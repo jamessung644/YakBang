@@ -3,9 +3,11 @@ import { lessons } from '../src/data/content';
 import { cardText, parseQuestionDrafts, QUIZ_QUESTION_COUNT, type QuestionDraft } from '../src/lib/quiz';
 import type { GeneratedQuiz, Lesson } from '../src/types';
 import { authorInstructions, fitsQuestionFormat, reviewInstructions } from './quiz-pedagogy';
+import { openaiStrictSchema, type QuizProvider } from './quiz-provider';
 import { quizFrames, type Frame } from './quiz-frames';
 
 export const DEFAULT_QUIZ_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_OPENAI_QUIZ_MODEL = 'gpt-6.2-sol';
 const PROMPT_VERSION = '2026-11-29-v9';
 const REGENERATABLE_ERRORS = new Set(['AI_INVALID_OUTPUT', 'QUIZ_NOT_GROUNDED', 'QUIZ_REVIEW_FAILED']);
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -109,6 +111,7 @@ export function verificationPassed(value: unknown): boolean {
 }
 
 interface ServiceOptions {
+  provider?: QuizProvider;
   apiKey?: string;
   model?: string;
   fetch?: typeof fetch;
@@ -117,7 +120,8 @@ interface ServiceOptions {
 
 /** Only curated lesson IDs enter this boundary; no user-supplied medical text is sent. */
 export function createQuizService(options: ServiceOptions) {
-  const model = options.model || DEFAULT_QUIZ_MODEL;
+  const provider = options.provider ?? 'gemini';
+  const model = options.model || (provider === 'openai' ? DEFAULT_OPENAI_QUIZ_MODEL : DEFAULT_QUIZ_MODEL);
   const fetcher = options.fetch || fetch;
   const now = options.now || Date.now;
   const cache = new Map<string, GeneratedQuiz>();
@@ -126,22 +130,51 @@ export function createQuizService(options: ServiceOptions) {
   const started: number[] = [];
   const catalogue = new Map(lessons.map(lesson => [lesson.id, lesson]));
 
+  function providerRequest(system: string, prompt: string, schema: object): Promise<Response> {
+    const signal = AbortSignal.timeout(30_000);
+    if (provider === 'openai') return fetcher('https://api.openai.com/v1/responses', {
+      method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${options.apiKey}` },
+      body: JSON.stringify({
+        model, instructions: system, input: prompt, store: false, max_output_tokens: 4096, reasoning: { effort: 'low' },
+        text: { format: { type: 'json_schema', name: 'yakbang_quiz', strict: true, schema: openaiStrictSchema(schema) } },
+      }),
+    });
+    return fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': options.apiKey! },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 4096,
+          ...(model.startsWith('gemini-3') ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
+        },
+      }),
+    });
+  }
+
+  /** Only a finished text answer is accepted; refusals and cut-off answers are not. */
+  function providerText(data: unknown): string {
+    if (provider === 'openai') {
+      if (!object(data) || data.status !== 'completed' || !Array.isArray(data.output)) throw new Error('Incomplete response');
+      const content = data.output.filter(item => object(item) && item.type === 'message')
+        .flatMap(item => Array.isArray(item.content) ? item.content as unknown[] : []);
+      if (content.some(part => object(part) && part.type === 'refusal')) throw new Error('Refused');
+      return content.filter(part => object(part) && part.type === 'output_text' && typeof part.text === 'string')
+        .map(part => (part as { text: string }).text).join('');
+    }
+    if (!object(data) || !Array.isArray(data.candidates) || !object(data.candidates[0])) throw new Error('Invalid response');
+    const candidate = data.candidates[0];
+    if (candidate.finishReason !== 'STOP' || !object(candidate.content) || !Array.isArray(candidate.content.parts)) throw new Error('Incomplete response');
+    return candidate.content.parts.filter(part => object(part) && part.thought !== true && typeof part.text === 'string')
+      .map(part => (part as { text: string }).text).join('');
+  }
+
   async function generateJson(system: string, prompt: string, schema: object): Promise<unknown> {
     let response: Response;
     try {
-      response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': options.apiKey! },
-        signal: AbortSignal.timeout(30_000),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 4096,
-            ...(model.startsWith('gemini-3') ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
-          },
-        }),
-      });
+      response = await providerRequest(system, prompt, schema);
     } catch {
       throw new QuizServiceError('AI_UNAVAILABLE', 'AI 연결이 잠시 원활하지 않아요. 잠시 후 다시 시도해 주세요.');
     }
@@ -152,12 +185,7 @@ export function createQuizService(options: ServiceOptions) {
       throw new QuizServiceError('AI_UNAVAILABLE', 'AI 문제를 준비하지 못했어요. 잠시 후 다시 시도해 주세요.');
     }
     try {
-      const data: unknown = await response.json();
-      if (!object(data) || !Array.isArray(data.candidates) || !object(data.candidates[0])) throw new Error('Invalid response');
-      const candidate = data.candidates[0];
-      if (candidate.finishReason !== 'STOP' || !object(candidate.content) || !Array.isArray(candidate.content.parts)) throw new Error('Incomplete response');
-      const output = candidate.content.parts.filter(part => object(part) && part.thought !== true && typeof part.text === 'string')
-        .map(part => (part as { text: string }).text).join('');
+      const output = providerText(await response.json());
       if (!output || output.length > 20_000) throw new Error('Invalid output size');
       return JSON.parse(output) as unknown;
     } catch {

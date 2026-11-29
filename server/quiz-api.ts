@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
+import type { QuizProviderConfig } from './quiz-provider';
 import { createQuizService, QuizServiceError, type QuizService } from './quiz-service';
 
 function reply(response: ServerResponse, status: number, body: unknown): void {
@@ -81,7 +82,7 @@ export function createQuizMiddleware(service: QuizService, rateLimit: QuizRateLi
   };
 }
 
-export function quizApiPlugin(config: { apiKey?: string; model?: string }): Plugin {
+export function quizApiPlugin(config: QuizProviderConfig): Plugin {
   const middleware = createQuizMiddleware(createQuizService(config));
   return {
     name: 'pillosuffer-local-quiz-api',

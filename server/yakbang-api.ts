@@ -6,9 +6,10 @@ import { createMedicineService } from './medicine-service';
 import { createPhotoService } from './photo-service';
 import { createMyMedicinesService } from './my-medicines-service';
 import { createPersonalLearningService } from './personal-learning-service';
+import type { QuizProviderConfig } from './quiz-provider';
 import { createQuizService } from './quiz-service';
 
-type Config = { supabaseUrl?: string; supabaseAnonKey?: string; mfdsApiKey?: string; visionApiKey?: string; geminiApiKey?: string; quizModel?: string };
+type Config = { supabaseUrl?: string; supabaseAnonKey?: string; mfdsApiKey?: string; visionApiKey?: string; quiz?: QuizProviderConfig };
 type Dependencies = {
   verifyToken: (token: string) => Promise<{ id: string; google: boolean } | null>;
   catalog: ReturnType<typeof createCatalogService>;
@@ -110,7 +111,7 @@ export function createYakbangMiddleware(config: Config, dependencies?: Dependenc
     medicine: medicineService,
     photo: createPhotoService({ apiKey: config.visionApiKey ?? '' }),
     myMedicines: createMyMedicinesService({ supabaseUrl: config.supabaseUrl ?? '', anonKey: config.supabaseAnonKey ?? '' }),
-    personalLearning: createPersonalLearningService({ medicineService, quizService: createQuizService({ apiKey: config.geminiApiKey, model: config.quizModel }) }),
+    personalLearning: createPersonalLearningService({ medicineService, quizService: createQuizService(config.quiz ?? {}) }),
   };
   const budgets = new Map<string, { start: number; count: number; photos: number }>();
   const activePhotos = new Set<string>();
