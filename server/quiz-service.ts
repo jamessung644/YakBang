@@ -234,6 +234,9 @@ export function createQuizService(options: ServiceOptions) {
     );
     const questions = attachChoices(generated, lesson, frames, provider);
     if (!questions || !questions.every(question => fitsQuestionFormat(question, lesson))) {
+      const publicLesson = catalogue.has(lesson.id);
+      console.warn(`quiz format rejected: ${model} ${publicLesson ? lesson.id : 'personal'} ${questions ? questions.map(question => `${question.evidenceCardIndex}:${fitsQuestionFormat(question, lesson) ? 'ok' : 'format'}`).join(' ') : 'structure'}`
+        + (publicLesson ? ` ${JSON.stringify(generated).slice(0, 1500)}` : ''));
       throw new QuizServiceError('QUIZ_NOT_GROUNDED', '학습 자료에 맞는 문제를 준비하지 못했어요.');
     }
     questions.sort((a, b) => a.evidenceCardIndex - b.evidenceCardIndex);

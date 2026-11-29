@@ -3,7 +3,7 @@
 export const publicQuizChoices: Record<string, readonly [readonly [string, string], readonly [string, string]]> = {
   grapefruit: [
     ['이 약을 복용하는 기간', '하루 중 약을 삼키는 순간'],
-    ['몸에 흡수되는 양이 줄 수 있어요', '몸에 흡수되는 양이 늘 수 있어요'],
+    ['흡수량이 줄어드는 방향', '흡수량이 늘어나는 방향'],
   ],
   basics: [
     ['몸에서 나타나는 약의 작용', '약 봉투에 적힌 성분의 함량'],
